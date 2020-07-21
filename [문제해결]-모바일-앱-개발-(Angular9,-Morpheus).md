@@ -16,10 +16,9 @@
 >모피어스IDE에 맞는 dx.jar를 적용할 것.  
 >주변 공통팀이나 PL에게 요청하면 알려줄 것.  
 >(모르면... 업체에게 물어봐야지 뭐.)  
+<br/>
+dx.jar파일은 프로젝트에 따라 다르겠지만  
 
-dx.jar파일은  
-프로젝트에 따라 다르겠지만  
-<p>
 android-26 기준.   
 
 `상대경로\android-sdk-windows\build-tools\26.0.3\lib\`
