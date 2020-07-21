@@ -17,9 +17,12 @@ dx.jar파일은
 프로젝트에 따라 다르겠지만  
 <p>
 android-26 기준.   
-**상대경로\android-sdk-windows\build-tools\26.0.3\lib\**
+
+`상대경로\android-sdk-windows\build-tools\26.0.3\lib\`
+
 에 위치한다.
 
+<p>
 
 #### Dx unsupported class file version 52.0
 
