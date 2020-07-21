@@ -1,16 +1,18 @@
-# 환경
+# 1. 환경
+
 >(Angular9, Morpheus(EclipseIDE기반)
 
 <br/><br/>
 
-# 내용
+# 2. 내용
+
 ## Unable to resolve target 'android-26'
 > 안드로이드SDK중 26버젼에 해당하는 SDK가 깔려있지 않아 생기는 문제.
 
 <br/>
 
 ## dx.jar 관련문제
-### fail load dx.jar ...
+### * fail load dx.jar ...
 >모피어스IDE에 맞는 dx.jar를 적용할 것.  
 >주변 공통팀이나 PL에게 요청하면 알려줄 것.  
 >(모르면... 업체에게 물어봐야지 뭐.)  
@@ -24,10 +26,9 @@ android-26 기준.
 
 에 위치한다.
 
-<br/>
 
-### Dx unsupported class file version 52.0
 
+### * Dx unsupported class file version 52.0
 
 
 <br/>
