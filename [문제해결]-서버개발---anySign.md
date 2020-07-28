@@ -66,7 +66,8 @@
       (실제, 2020.07 경 프로젝트 하면서 virtualIDVerify로 시작하는 함수의 NativeAPI가 막힌걸 확인한 경험이 있다.)
 ```   
 
-## 애니사인(anysign)앱 구동시 Exception char ... 0 로 끝나는 메시지 출력
+## 그외
+### 애니사인(anysign)앱 구동시 Exception char ... 0 로 끝나는 메시지 출력
 
 > 앱 구동에 별 문제는 없는데, 일단 에러가 발생하면 사용자가 싫어하니까...
 
@@ -82,7 +83,7 @@
 
 ```
 
-## no XNESSer... in java.library.path 
+### no XNESSer... in java.library.path 
 > 바리에이션으로 아래 같은 꼴의 메시지가 나타난다.  
 >  no ... in java.library.path  
 > java.lang.UnsatisfiedLinkError : no ... in java.library.path  
