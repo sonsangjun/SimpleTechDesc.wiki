@@ -42,7 +42,9 @@
 > 해당오류를 검사하기 전에.  
 > 공인인증서가 유효하다는 가정하에 검사한다.  
 > 뭐, 만료된거나 폐기된거 가지고 안된다고 하면 안된다.  
-
+ 
+<p>
+ 
 ## 서버 오류코드 별
 ### 오류코드 79050, 식별자 번호 불일치
 1. 정말 식별자 번호 (대개 주민번호 13자리)를 서버에 전달해주지 않은 경우가 있다.<br/>
@@ -65,7 +67,9 @@
       이 역시, 업체측에 문의가 필요하다. (이 경우에도 API를 막았을 가능성이 있다.)
       (실제, 2020.07 경 프로젝트 하면서 virtualIDVerify로 시작하는 함수의 NativeAPI가 막힌걸 확인한 경험이 있다.)
 ```   
-
+ 
+<p>
+ 
 ## 그외
 ### 애니사인(anysign)앱 구동시 Exception char ... 0 로 끝나는 메시지 출력
 
@@ -82,13 +86,15 @@
    URL을 입력하는 key가 있는데 그게 죽은 사이트를 가리킬 수 있으니까.
 
 ```
-
+ 
+<p>
+ 
 ### no XNESSer... in java.library.path 
 > 바리에이션으로 아래 같은 꼴의 메시지가 나타난다.  
 >  no ... in java.library.path  
 > java.lang.UnsatisfiedLinkError : no ... in java.library.path  
 
-해당 Jar내 class가 외부코드를 참고한다. ( JNI (java native interface) )
+해당 Jar내 class가 외부코드를 참고한다. ( JNI (java native interface) )  
 그리고, 위에 오류는 참고할 그 외부파일이 없음을 의미한다.  
 
 윈도우는 dll  
@@ -121,5 +127,7 @@
 
 ```
 
-
+ 
+<p>
+ 
 ## 추가중... 
