@@ -82,7 +82,7 @@
 
 ```
 
-## no XNESService in java.library.path 
+## no XNESSer... in java.library.path 
 > 바리에이션으로 아래 같은 꼴의 메시지가 나타난다.  
 >  no ... in java.library.path  
 > java.lang.UnsatisfiedLinkError : no ... in java.library.path  
