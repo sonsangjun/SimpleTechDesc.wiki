@@ -22,5 +22,21 @@
 
 ```
 
+## ERROR: Module 'app': platform 'android-28' not found. and Design editor is unavailable until after a successful project sync
+
+> 안드로이드 SDK가 올바르게 설치되었는지 확인한다.  
+
+참고<br>
+
+`https://stackoverflow.com/questions/60681045/error-module-app-platform-android-28-not-found-and-design-editor-is-unava`
+
+```xml
+
+* 만약, 외부망이 붙지 않는다면.
+  공통팀에 문의하기 바람.
+
+```
+
+
 
 ## 추가중...
