@@ -39,7 +39,12 @@
 
 ## ERROR: Cause: unable to find valid certification path to requested target
 
-> 회사망에서 개발하는 경우. 간혹 외부망을 붙을 때 인증서 문제가 발생하여 HTTPS 연결이 불가능 할 수 있다.  
+> 회사망에서 개발하는 경우.  
+> 간혹 외부망을 붙을 때 인증서 문제가 발생하여 HTTPS 연결이 불가능 할 수 있다.  
+
+gradle의 repositories의 jcenter() 나 google()은<br>
+기본적으로 Https 연결을 사용한다.<br>
+그런데 그게 회사망을 통하면 연결이 안되는 경우가 있다.<br>
 
 그냥, 이거는 회사망에서 개발하지 않는게 좋다.<br>
 회사망에서 개발하려면 인프라 담당자와 협의해서 해결해야할 것 같은데<br>
