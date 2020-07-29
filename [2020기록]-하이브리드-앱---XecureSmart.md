@@ -48,5 +48,18 @@
 (아니면 휴대폰USB로 인터넷 붙어서 작업하는 방법이 있다.)
 
 
+## Could not find com.android.tools.build:gradle:3.6.2.
+
+> 위 메시지는 많은 오류메시지 중 하나이고.  
+> 실제 오류 URL을 입력하면 파일이 있는 경우가 있다.  
+> 그냥, repositories에 jcenter(), google() 말고 maven경로를 하나 더 추가한다.  
+
+```xml
+    	maven {
+            url 'https://dl.google.com/dl/android/maven2'
+        }
+
+```
+
 
 ## 추가중...
