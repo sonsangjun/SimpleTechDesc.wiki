@@ -55,9 +55,20 @@
 > 그냥, repositories에 jcenter(), google() 말고 maven경로를 하나 더 추가한다.  
 
 ```xml
-    	maven {
-            url 'https://dl.google.com/dl/android/maven2'
-        }
+
+buildscript {
+    repositories {
+        maven { url 'https://dl.google.com/dl/android/maven2' } //==> 요놈 추가
+        jcenter{ url "https://jcenter.bintray.com/"}
+        google{ url "https://google.com/"}
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.6.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
 
 ```
 
