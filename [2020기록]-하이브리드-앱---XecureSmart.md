@@ -77,5 +77,21 @@ buildscript {
 
 ```
 
+## Failed to resolve: com.android.support:appcompat-v7:28.1.0
+> 참고 : https://stackoverflow.com/questions/51962088/android-failed-to-resolve-com-android-supportappcompat-v728-1-1
+
+> 이런류의 오류는 인터넷 검색이 제일 확실하다.  
+> 바리에이션이 너무 많기 때문에 여기에 일일 다 적을 수 없다.
+
+```xml
+
+dependencies {
+    // +는 원래 쓰면 안되지만, 일단 테스트를 위해 사용
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.android.support:appcompat-v7:28.0.0-rc01' // ==> 요놈
+}
+
+```
+
 
 ## 추가중...
