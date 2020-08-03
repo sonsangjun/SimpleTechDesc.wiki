@@ -6,6 +6,7 @@
 |설명|주소|
 |----|----|
 |WebView 초기설정 | https://thdev.tech/androiddev/2016/08/11/Android-WebView-JavascriptInterface-Example/ |
+|Context | https://shinjekim.github.io/android/2019/11/01/Android-context%EB%9E%80/ |
 
 # 문제내용
 ## gradle을 외부망에서 받을 수 없음.
