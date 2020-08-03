@@ -2,6 +2,11 @@
 >tomcat9, springFramework, linux(3.10.0-1062.4.1.el7.x86_64)  
 >android Studio, gradle-6.0.1
 
+# 참고URL
+|설명|주소|
+|----|----|
+|WebView 초기설정 | https://thdev.tech/androiddev/2016/08/11/Android-WebView-JavascriptInterface-Example/ |
+
 # 문제내용
 ## gradle을 외부망에서 받을 수 없음.
 
