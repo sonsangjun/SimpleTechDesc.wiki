@@ -9,6 +9,41 @@
 |Context | https://shinjekim.github.io/android/2019/11/01/Android-context%EB%9E%80/ |
 
 
+# 참고내용
+## JavascriptInterface 사용
+
+```xml
+1. activity의 onCreate에서 WebView 객체 생성
+   (웹뷰 객체는 해당Activity에서 사용하는 것)
+
+1.1. WebView에서 getSetting()호출하여 WebSetting객체 가져오기
+     그리고나서 이것저것 세팅하기.
+     
+     webSetting.setDefaultTextEncodingName("UTF-8"); // 이건 개발하는 앱마다 다름.
+     webSetting.setJavaScriptEnabled(true); // javascriptInterface로 호출할 것 있으니 true가 맞다. 하지만, XSS같은 보안이슈가 있는 것 같다.
+     webSetting.setBiltInZoomControls(true); // 안드로이드에서 제공하는 줌 아이콘 사용 (이건선택옵션)
+
+2. webView에 addJavascriptInterface 설정하기
+   
+   webView.addJavascriptInterface( JavaClass인스턴스 객체, "자바스크립트에서 사용할 객체명");
+   
+   ex) // (getCurrentWebView는 임의 정의 함수, WebView가져오는건 개발자마다 다름)
+       WebView view = getCurrentWebView(); 
+   
+       // new로 가져오는 사람은 그렇게 가져와도 된다. 여기서는 객체 한개만 필요해서 getInstance를 정의하여 호출
+       TestClass testClass = TestClass().getInstance(); 
+
+       // Java와 Javascript에서 사용할 객체명을 입력
+       view.addJavascriptInterface(testClass, "webTestClass");
+
+3. 정의후 웹뷰에서 호출시 Java함수를 호출할 수 있다.
+   Javascript객체는 window객체 하위에 존재한다. (버젼에 따라 document 하위에 존재하기도 하는 모양.)
+
+   ex) webTestClass.testMethod(); // testMethod는 Java에 정의한 함수명 window객체명은 생략해서 사용해도 된다.
+   ex) window.webTestClass.testMethod(); // 이렇게 호출해도 된다.
+
+```
+
 # 문제내용
 ## gradle을 외부망에서 받을 수 없음.
 
@@ -105,5 +140,8 @@ dependencies {
 아래주소 참고(이클립스IDE라서 따로정리안함)
 <p>
 https://88oy.tistory.com/261
+
+<p>
+
 
 ## 추가중...
