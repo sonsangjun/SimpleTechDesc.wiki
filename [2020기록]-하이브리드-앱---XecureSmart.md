@@ -163,7 +163,7 @@ https://88oy.tistory.com/261
 2. 파일접근 관련 Permission이 AndroidManifest.xml에 등록되어 있는지 확인한다.
    Activity onCreate에서 권한을 확인했더라도 애초에 매니패스트에 등록되어있지 않으면 의미가없다.
 
-   Java에서 검사하는 Permission은 WRITE_EXTERNAL_STORAGE 이다. 
+   제공된 샘플 JavaCode에서 검사하는 Permission은 WRITE_EXTERNAL_STORAGE 이다. 
 ```
 
 위 두개만 확인하면 웬만하면 공인인증서 목록을 읽을 수 있다.
