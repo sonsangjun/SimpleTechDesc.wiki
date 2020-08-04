@@ -7,7 +7,7 @@
 |----|----|
 |WebView 초기설정 | https://thdev.tech/androiddev/2016/08/11/Android-WebView-JavascriptInterface-Example/ |
 |Context | https://shinjekim.github.io/android/2019/11/01/Android-context%EB%9E%80/ |
-
+|Permission| https://s262701-id.tistory.com/96 |
 
 # 참고내용
 ## JavascriptInterface 사용
@@ -143,6 +143,29 @@ dependencies {
 https://88oy.tistory.com/261
 
 <p>
+
+## 공인인증서를 못 가져오는 경우
+
+> JavascriptInterface를 통해 인증서 목록을 화면으로 불러오려고 하는데<br>
+> 샘플을 기준으로 적용중에 발생한 문제라면<br>
+> 아래참고
+
+```xml
+1. 우선, 파일에 접근할 수 있는 permission이 존재하는지 확인. 
+   퍼미션이 없으면 파일(공인인증파일포함)에 접근할 수 없다.
+   인증서목록 가져오는 함수가 Native라서 안드로이드에 예외를 던지지않고 혼자 오류나고 끝나버린다.
+
+   이런경우, 개발자는 왜 에러가 발생했는지 알 수 없다.
+
+   코드를 똑같이 옮겼음에도 발생한다면 우선 이걸 의심해라.
+
+2. 파일접근 관련 Permission이 AndroidManifest.xml에 등록되어 있는지 확인한다.
+   Activity onCreate에서 권한을 확인했더라도 애초에 매니패스트에 등록되어있지 않으면 의미가없다.
+
+   Java에서 검사하는 Permission은 WRITE_EXTERNAL_STORAGE 이다. 
+```
+
+위 두개만 확인하면 웬만하면 공인인증서 목록을 읽을 수 있다.
 
 
 ## 추가중...
