@@ -8,6 +8,7 @@
 |WebView 초기설정 | https://thdev.tech/androiddev/2016/08/11/Android-WebView-JavascriptInterface-Example/ |
 |Context | https://shinjekim.github.io/android/2019/11/01/Android-context%EB%9E%80/ |
 |Permission| https://s262701-id.tistory.com/96 |
+|Activity결과받기|http://zeany.net/54|
 
 # 참고내용
 ## JavascriptInterface 사용
@@ -44,6 +45,19 @@
 
 ```
 
+## 액티비티 결과 데이터 받기
+
+> 위에 링크를 걸어놓았지만, 시간이 지난 후 내가 봤을 때 어느정도 감을 찾을 수 있게끔 정리해놓는다.
+
+```xml
+
+1. Activity로부터 결과받으려면 startActivity가 아닌 startActivityForResult 사용할 것.
+2. 새로 생성된 Activity에서 자신을 호출한 Activity에게 값 넘기려면 setResult에 세팅할 것.
+3. 그러면 모Activity의 onActivityResult 메소드가 호출되며 그 놈이 값을 받음(콜백느낌)
+
+```
+
+<p>
 # 문제내용
 ## gradle을 외부망에서 받을 수 없음.
 
