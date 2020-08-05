@@ -60,6 +60,19 @@
 
 ```
 
+## 공인인증서 CN등등 가져오기
+
+> 내용전부를 공개하면 `혼나니까` 일부만 적음, 인증서는 SignDataCMS -> SignDataCMSWithSerial을 호출하여<br>
+> 인증서 선택 액티비티를 띄움니다. (showCertSelectWindow) <br>
+> <br>
+> 만약 인증서 정보를 액티비티가 아니라 직접 웹브라우저에 파싱하려면<br>
+> CertMgr객체를 getInstance함수로 가져와 getCertTree함수로 인증서 목록을 가져온다.<br>
+> 이걸 좀더 보기좋게 고치려면 XDetailDataParser.parse를 호출하여 고친다.<br>
+> 해당내용은 예제샘플에 있으니 함수/클래스 명으로 잘 찾아보길.<br>
+> (aCertMgr.getCertTree 로 검색하여 역으로 올라가면 대충 느낌이 온다.)<br>
+> <br>
+> `가져올때, permission은 꼭 허가`해주라. 안하면 못가져온다.
+
 <p>
 # 문제내용
 ## gradle을 외부망에서 받을 수 없음.
