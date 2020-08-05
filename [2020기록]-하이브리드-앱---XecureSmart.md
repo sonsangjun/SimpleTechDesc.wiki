@@ -9,6 +9,7 @@
 |Context | https://shinjekim.github.io/android/2019/11/01/Android-context%EB%9E%80/ |
 |Permission| https://s262701-id.tistory.com/96 |
 |Activity결과받기|http://zeany.net/54|
+|공개,비공키이해|https://vitalholic.tistory.com/368|
 
 # 참고내용
 ## JavascriptInterface 사용
