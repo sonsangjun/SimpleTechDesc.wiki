@@ -62,7 +62,8 @@
 
 ## 공인인증서 CN등등 가져오기
 
-> 내용전부를 공개하면 `혼나니까` 일부만 적음, 인증서는 SignDataCMS -> SignDataCMSWithSerial을 호출하여<br>
+> 내용전부를 공개하면 `혼나니까` 일부만 적음.<br>
+> 인증서는 SignDataCMS -> SignDataCMSWithSerial을 호출하여<br>
 > 인증서 선택 액티비티를 띄움니다. (showCertSelectWindow) <br>
 > <br>
 > 만약 인증서 정보를 액티비티가 아니라 직접 웹브라우저에 파싱하려면<br>
