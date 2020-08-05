@@ -52,7 +52,9 @@
 ```xml
 
 1. Activity로부터 결과받으려면 startActivity가 아닌 startActivityForResult 사용할 것.
+
 2. 새로 생성된 Activity에서 자신을 호출한 Activity에게 값 넘기려면 setResult에 세팅할 것.
+
 3. 그러면 모Activity의 onActivityResult 메소드가 호출되며 그 놈이 값을 받음(콜백느낌)
 
 ```
