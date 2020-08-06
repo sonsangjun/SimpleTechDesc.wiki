@@ -74,6 +74,36 @@
 > <br>
 > `가져올때, permission은 꼭 허가`해주라. 안하면 못가져온다.
 
+## 전자서명 및 VID메시지
+
+> 쿠키를 먹을 수 있는 <br>
+> 예민할 수 있는 내용이라서 코드 전부를 적을 수는 없고, 그 지점만 기술한다.<br>
+
+```xml
+// SignedMsg만 진행시.
+XecureSmart.java 참고.
+==> signedMsg : SignEnvelopMgr.signedDataCMS 호출
+
+// signedMsg 및 Vid메시지까지 가져오려면
+XecureSmart.java 참고
+==> signedMsg : SignEnvelopMgr.signDataCMS 호출
+==> vidMsg : SignEnvelopMgr.envelopIdNum 호출
+
+* 두 함수 파라메터 중...
+  aXaddr이 Ip나 도메인같은 Url이 들어가는데,
+  현재는 사용하지 않는 값으로 보인다.
+
+
+만약, 샘플의 보안키패드나 액티비티 필요없이 딱 그 기능만 사용할거면
+해당 함수호출 부분만 보면 된다.
+
+함수호출부분 위에 존재하는 코드는 다 그런 부수적인 역할을 하는 코드이다.
+
+파라메터는 전부 사용하는지는 모르겠지만, 전부 값은 넣어주는게 확실하다.
+(이 부분은 샘플을 참고하며 진행할 것.)
+
+```
+
 <p>
 
 # 문제내용
