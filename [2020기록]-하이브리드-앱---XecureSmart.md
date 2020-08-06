@@ -87,7 +87,7 @@ XecureSmart.java 참고.
 // signedMsg 및 Vid메시지까지 가져오려면
 XecureSmart.java 참고
 ==> signedMsg : SignEnvelopMgr.signDataCMS 호출
-==> vidMsg : SignEnvelopMgr.envelopIdNum 호출
+==> vidMsg : SignEnvelopMgr.envelopIdNum 호출 (후, getVidInfo()함수 호출해서 가져와야 함.)
 
 * 두 함수 파라메터 중...
   aXaddr이 Ip나 도메인같은 Url이 들어가는데,
