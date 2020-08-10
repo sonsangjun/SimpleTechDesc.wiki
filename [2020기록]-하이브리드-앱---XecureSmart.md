@@ -238,5 +238,13 @@ https://88oy.tistory.com/261
 
 위 두개만 확인하면 웬만하면 공인인증서 목록을 읽을 수 있다.
 
+## ...Fatal signal 11 (SISEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 19279 ... (JavaBridge), pid 19152 (...
+
+> @JavascriptInterface으로 구현한 메소드를 클라이언트에서 호출할 시, <br>
+> 나타나는 에러내용.<br>
+
+코드를 맞게 전부 다 옮겼음에도 호출 시 에러가 나타난다.<br>
+permission문제인가 싶어 확인했지만, 권한이 있음에도 에러가 발생한다.<br>
+
 
 ## 추가중...
