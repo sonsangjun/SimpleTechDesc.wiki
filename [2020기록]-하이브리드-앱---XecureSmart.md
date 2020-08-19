@@ -12,6 +12,7 @@
 |공개,비공키이해|https://vitalholic.tistory.com/368|
 |XecureSmart - eGov|https://www.egovframe.go.kr/wiki/doku.php?id=egovframework:hyb3.6:guide:add:npki_xecuresmart|
 |인증서위치 | https://mainia.tistory.com/3087 |
+|@JavascriptInterface 관련 | https://j-a-l.tistory.com/83 | 
 
 # 참고내용
 ## JavascriptInterface 사용
