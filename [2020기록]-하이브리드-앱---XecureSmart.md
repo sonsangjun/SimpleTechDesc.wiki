@@ -295,4 +295,10 @@ XUtil.resetByteArray(aPassword, aRandomValue);
 해당내용은 아직 해결 진행 중이다... 테스트 후 결과 볼 예정 <br>
 
 
+==> 의미없다.
+인증서 암호 변경부분은 결국 Native Method 영역이고, 안에서 Exception이 발생했음에도 result 0을 반환할 수 있어서<br>
+그냥, 최초 한 번정도 생기는 문제기도 하고, 안바뀌면 두 번 호출하도록 해야겠다.
+
+<p>
+
 ## 추가중...
