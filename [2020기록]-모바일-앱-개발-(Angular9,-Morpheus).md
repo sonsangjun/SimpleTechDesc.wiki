@@ -47,3 +47,23 @@ asset에 들어가는 웹 자원은 angular의 package.json, angular.json에 정
 먼저, angular9 프로젝트의 웹자원중에 한글명을 먼저 확인하고 ng build를 진행한다.
 
 *angular.json의 outputPath 확인. (계층구조 : projects.(사용자정의).architect.build.option.outputPath)
+
+## 모피어스 Gradle 전환시 문제점
+
+### 1. AndroidStudio로 열었을 때, gradle 오류.
+> 그 전에 확인해야할 점.<br>
+> 1. 인터넷이 연결되어 있는지? <br>
+<br>
+
+연결되어있음을 확인했다면, 다음을 진행.
+
+```xml
+- 안드로이드스튜디오를 종료한 후, 다시 켜본다.
+- 인터넷을 통해 Gradle로 땡겨올 수 없는 라이브러리가 있는지 확인한다.
+  있으면, Project Structure 세팅을 통해 추가한다. ([2020기록] 안드로이드 스튜디오(Android Studio) 참고)
+
+
+* 특별한 일이 없으면, 빌드가 정상적으로 이루어진다.
+
+```
+
