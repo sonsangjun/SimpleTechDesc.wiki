@@ -53,6 +53,9 @@ Android Studio
 -> 추가후 'OK' 나 'Apply' 클릭
 -> Gradle Sync후 완료됨.
 
+ps. 추가시, Configuration을 잘모르겠다면, implemetation으로 선택할 것
+(자세한 건, Gradle로 검색해 차이점 파악하기)
+
 ```
 
 ## 추가중...
