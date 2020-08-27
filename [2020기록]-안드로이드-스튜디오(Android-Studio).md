@@ -40,6 +40,19 @@ SDK를 받는데
 
 ```
 
+## 프로젝트에 라이브러리 추가하기
+>간단함.
 
+```xml
+
+Android Studio 
+-> File 
+-> Project Structure... 
+-> Dependencies
+-> Dependency 그룹의 '+' 버튼을 클릭하여 '라이브러리'위치 확인 (jar등등 파일이 있는 위치)
+-> 추가후 'OK' 나 'Apply' 클릭
+-> Gradle Sync후 완료됨.
+
+```
 
 ## 추가중...
