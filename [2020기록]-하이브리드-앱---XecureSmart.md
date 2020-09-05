@@ -301,4 +301,9 @@ XUtil.resetByteArray(aPassword, aRandomValue);
 
 <p>
 
+## (해결중) 암호화 비밀번호를 통한 공인인증서 비밀번호 유효성 체크
+> 동일한 randomKey, 동일한 암호데이터, 동일한 subjectRDN을 집어넣었는데... 안되네?<br>
+
+CertMgr의 verifyPassword 함수를 체크중.
+
 ## 추가중...
