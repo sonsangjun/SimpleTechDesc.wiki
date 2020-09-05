@@ -309,6 +309,9 @@ CertMgr의 verifyPassword 함수를 체크중.
 ```xml
 // 2020.09.05, XUtil을 통해 Password 복호화를 시도했다.
 // Sample은 되고, 내가 poc중인 App이 안되는 이유가 설마 Charset이 달라서 인가...?
+// 실제로 샘플에서 복호화 시도 결과... 된다.
+// 2020-09-05 12:11:28.695 19685-19685/com.softforum.sample D/KeyCryptM: 강제 체크 : decPw : password1!
+// 아놔!! 그러면, 샘플코드를 처음부터 차근차근 봐야겠네. 
 
 2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570] JNI DETECTED ERROR IN APPLICATION: input is not valid Modified UTF-8: illegal start byte 0x91
 2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570]     string: 'Җr��Z(_�=�����'
