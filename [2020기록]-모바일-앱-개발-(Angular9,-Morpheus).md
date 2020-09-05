@@ -67,3 +67,31 @@ asset에 들어가는 웹 자원은 angular의 package.json, angular.json에 정
 
 ```
 
+## 모피어스 원본 라이센스와 다르다는 메시지
+> Git이나 Svn같은 형상관리툴로 작업한 프로젝트를 checkout 받았을때 발생했던 문제다. <br>
+<p>
+먼저 살펴볼 파일은 `assets/www/mcore.mobile.lic` <br>
+
+```xml
+
+메모장말고 notepad++ 같은 에디터 툴로 원본과 checkout으로 받은 파일을 비교해보니.
+
+원본 Size : 2288 byte 
+cout Size : 2295 byte 
+
+두 파일이 동일한 내용임에도 사이즈가 달라, 더 자세히 보니.
+
+원본 Size : Unix(LE)
+cout Size : windows(CR LE)
+
+사이즈가 차이나는 부분이 개행문자열로 추측된다.
+설마, 라이센스 진위여부를 먼저 사이즈로 체크하는 건가...? 
+
+싶어서 바꿔치기 했는데,
+2288로 바꿔치기 하니, 된다.
+
+project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버리는게 문제인지.
+아니면, 단순히 먼저 Size를 체크하여 진위여부를 확인하는게 문제인지... 아이참.
+```
+
+결론 : Unix(LE)로 개행(줄바꿈)하는 파일로 lic파일을 교체한다.
