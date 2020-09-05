@@ -306,4 +306,296 @@ XUtil.resetByteArray(aPassword, aRandomValue);
 
 CertMgr의 verifyPassword 함수를 체크중.
 
+```xml
+// 2020.09.05, XUtil을 통해 Password 복호화를 시도했다.
+// Sample은 되고, 내가 poc중인 App이 안되는 이유가 설마 Charset이 달라서 인가...?
+
+2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570] JNI DETECTED ERROR IN APPLICATION: input is not valid Modified UTF-8: illegal start byte 0x91
+2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570]     string: 'Җr��Z(_�=�����'
+2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570]     input: '0xd2 0x96 0x72 <0x91> 0x96 0x5a 0x28 0x5f 0xeb 0x3d 0x92 0xeb 0xf4 0xfe 0x88 0x12'
+2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570]     in call to NewStringUTF
+2020-09-05 12:03:10.910 17587-17587/[Package경로가림]: java_vm_ext.cc:570]     from java.lang.String com.softforum.xecure.core.CoreWrapper.decryptPassword(java.lang.String, byte[])
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642] Runtime aborting...
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642] Dumping all threads without mutator lock held
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642] All threads:
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642] DALVIK THREADS (38):
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642] "main" prio=10 tid=1 Runnable
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=0 dsCount=0 flags=0 obj=0x71fa5928 self=0x73b7106000
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17587 nice=-10 cgrp=default sched=0/0 handle=0x73b866dee8
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   | state=R schedstat=( 2025292758 288855383 1670 ) utm=174 stm=28 core=4 HZ=100
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7ffdefe000-0x7ffdf00000 stackSize=8192KB
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes= "abort lock" "mutator lock"(shared held)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 0000000000413b34  /apex/com.android.runtime/lib64/libart.so (art::DumpNativeStack(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, int, BacktraceMap*, char const*, art::ArtMethod*, void*, bool)+140)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 00000000004fb218  /apex/com.android.runtime/lib64/libart.so (art::Thread::DumpStack(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, bool, BacktraceMap*, bool) const+504)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 000000000051562c  /apex/com.android.runtime/lib64/libart.so (art::DumpCheckpoint::Run(art::Thread*)+820)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 000000000050e998  /apex/com.android.runtime/lib64/libart.so (art::ThreadList::RunCheckpoint(art::Closure*, art::Closure*)+528)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 000000000050dd58  /apex/com.android.runtime/lib64/libart.so (art::ThreadList::Dump(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, bool)+1792)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 00000000004bad98  /apex/com.android.runtime/lib64/libart.so (art::Runtime::Abort(char const*)+1352)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #06 pc 000000000000c650  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+608)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #07 pc 0000000000379394  /apex/com.android.runtime/lib64/libart.so (art::JavaVMExt::JniAbort(char const*, char const*)+1604)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #08 pc 0000000000379554  /apex/com.android.runtime/lib64/libart.so (art::JavaVMExt::JniAbortV(char const*, char const*, std::__va_list)+108)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #09 pc 000000000036b918  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::ScopedCheck::AbortF(char const*, ...)+136)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #10 pc 000000000036b808  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::ScopedCheck::CheckNonHeapValue(char, art::(anonymous namespace)::JniValueType)+1176)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #11 pc 0000000000369fc8  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::ScopedCheck::CheckPossibleHeapValue(art::ScopedObjectAccess&, char, art::(anonymous namespace)::JniValueType)+192)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #12 pc 0000000000369750  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::ScopedCheck::Check(art::ScopedObjectAccess&, bool, char const*, art::(anonymous namespace)::JniValueType*)+624)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #13 pc 000000000035f4b0  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::CheckJNI::NewStringUTF(_JNIEnv*, char const*)+672)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #14 pc 00000000000bc1fc  /data/app/[Package경로가림]-SZjgxrcTZRFFJpwOgkpc7g==/lib/arm64/libXWClientSM_jni.so (Java_com_softforum_xecure_core_CoreWrapper_decryptPassword+148)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #15 pc 0000000000140350  /apex/com.android.runtime/lib64/libart.so (art_quick_generic_jni_trampoline+144)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #16 pc 00000000001375b8  /apex/com.android.runtime/lib64/libart.so (art_quick_invoke_static_stub+568)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #17 pc 00000000001460cc  /apex/com.android.runtime/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+276)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #18 pc 00000000002e3d38  /apex/com.android.runtime/lib64/libart.so (art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)+384)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #19 pc 00000000002dedc4  /apex/com.android.runtime/lib64/libart.so (bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+900)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #20 pc 00000000005a5538  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+368)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #21 pc 0000000000131994  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_static+20)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #22 pc 000000000012d956  [anon:dalvik-classes.dex extracted in memory from /data/app/[Package경로가림]-SZjgxrcTZRFFJpwOgkpc7g==/base.apk] (com.softforum.xecure.util.XUtil.decryptPassword+2)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #23 pc 00000000005a5838  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+1136)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #24 pc 0000000000131994  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_static+20)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #25 pc 0000000000131fe4  [anon:dalvik-classes.dex extracted in memory from /data/app/[Package경로가림]-SZjgxrcTZRFFJpwOgkpc7g==/base.apk] ([Package경로가림].newKeypadActivity$2.onClick+524)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #26 pc 00000000005a4494  /apex/com.android.runtime/lib64/libart.so (MterpInvokeInterface+1740)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #27 pc 0000000000131a14  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_interface+20)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #28 pc 00000000002e92c2  /system/framework/framework.jar (android.view.View.performClick+74)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #29 pc 00000000005a3948  /apex/com.android.runtime/lib64/libart.so (MterpInvokeSuper+2312)
+2020-09-05 12:03:11.142 17587-17587/[Package경로가림]: runtime.cc:642]   native: #30 pc 0000000000131894  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_super+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #31 pc 000000000040a51c  /system/framework/framework.jar (android.widget.TextView.performClick)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #32 pc 00000000005a2ca8  /apex/com.android.runtime/lib64/libart.so (MterpInvokeVirtual+1432)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #33 pc 0000000000131814  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_virtual+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #34 pc 00000000002e92f6  /system/framework/framework.jar (android.view.View.performClickInternal+6)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #35 pc 00000000005a5030  /apex/com.android.runtime/lib64/libart.so (MterpInvokeDirect+1168)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #36 pc 0000000000131914  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_direct+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #37 pc 00000000002e4814  /system/framework/framework.jar (android.view.View.access$3600)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #38 pc 00000000005a5838  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+1136)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #39 pc 0000000000131994  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_static+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #40 pc 00000000002be56c  /system/framework/framework.jar (android.view.View$PerformClick.run+16)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #41 pc 00000000005a4494  /apex/com.android.runtime/lib64/libart.so (MterpInvokeInterface+1740)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #42 pc 0000000000131a14  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_interface+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #43 pc 00000000003558b8  /system/framework/framework.jar (android.os.Handler.handleCallback+4)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #44 pc 00000000005a5838  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+1136)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #45 pc 0000000000131994  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_static+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #46 pc 0000000000355724  /system/framework/framework.jar (android.os.Handler.dispatchMessage+8)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #47 pc 00000000005a2ca8  /apex/com.android.runtime/lib64/libart.so (MterpInvokeVirtual+1432)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #48 pc 0000000000131814  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_virtual+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #49 pc 0000000000395dea  /system/framework/framework.jar (android.os.Looper.loop+466)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #50 pc 00000000005a5838  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+1136)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #51 pc 0000000000131994  /apex/com.android.runtime/lib64/libart.so (mterp_op_invoke_static+20)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #52 pc 00000000001a6400  /system/framework/framework.jar (android.app.ActivityThread.main+208)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #53 pc 00000000002b4668  /apex/com.android.runtime/lib64/libart.so (_ZN3art11interpreterL7ExecuteEPNS_6ThreadERKNS_20CodeItemDataAccessorERNS_11ShadowFrameENS_6JValueEbb.llvm.16017486636107417700+240)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #54 pc 0000000000593e30  /apex/com.android.runtime/lib64/libart.so (artQuickToInterpreterBridge+1024)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #55 pc 0000000000140468  /apex/com.android.runtime/lib64/libart.so (art_quick_to_interpreter_bridge+88)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #56 pc 00000000001375b8  /apex/com.android.runtime/lib64/libart.so (art_quick_invoke_static_stub+568)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #57 pc 00000000001460cc  /apex/com.android.runtime/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+276)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #58 pc 00000000004b2c20  /apex/com.android.runtime/lib64/libart.so (art::(anonymous namespace)::InvokeWithArgArray(art::ScopedObjectAccessAlreadyRunnable const&, art::ArtMethod*, art::(anonymous namespace)::ArgArray*, art::JValue*, char const*)+104)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #59 pc 00000000004b4668  /apex/com.android.runtime/lib64/libart.so (art::InvokeMethod(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned long)+1472)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #60 pc 000000000043fdb0  /apex/com.android.runtime/lib64/libart.so (art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*)+48)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at com.softforum.xecure.core.CoreWrapper.decryptPassword(Native method)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at com.softforum.xecure.util.XUtil.decryptPassword(XUtil.java:533)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at [Package경로가림].newKeypadActivity$2.onClick(newKeypadActivity.java:186)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.view.View.performClick(View.java:7869)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.widget.TextView.performClick(TextView.java:14958)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.view.View.performClickInternal(View.java:7838)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.view.View.access$3600(View.java:886)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.view.View$PerformClick.run(View.java:29362)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.os.Handler.handleCallback(Handler.java:883)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.os.Handler.dispatchMessage(Handler.java:100)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.os.Looper.loop(Looper.java:237)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at android.app.ActivityThread.main(ActivityThread.java:8125)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.reflect.Method.invoke(Native method)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:496)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1100)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] "Jit thread pool worker thread 0" prio=10 tid=2 Native
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640318 self=0x7323e0e000
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17593 nice=-20 cgrp=default sched=0/0 handle=0x732514bd40
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 698878872 17288806 641 ) utm=55 stm=14 core=2 HZ=100
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x732504d000-0x732504f000 stackSize=1023KB
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17593/stack)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 000000000008033c  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+28)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000014c094  /apex/com.android.runtime/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 00000000005170bc  /apex/com.android.runtime/lib64/libart.so (art::ThreadPool::GetTask(art::Thread*)+260)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000000516430  /apex/com.android.runtime/lib64/libart.so (art::ThreadPoolWorker::Run()+144)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 0000000000515ee4  /apex/com.android.runtime/lib64/libart.so (art::ThreadPoolWorker::Callback(void*)+148)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 00000000000e3b24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #06 pc 0000000000085330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   (no managed stack frames)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] "Signal Catcher" prio=10 tid=7 WaitingInMainSignalCatcherLoop
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640390 self=0x7328520000
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17598 nice=-20 cgrp=default sched=0/0 handle=0x7325046d50
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 342539 8230 8 ) utm=0 stm=0 core=6 HZ=100
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324f50000-0x7324f52000 stackSize=991KB
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17598/stack)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 00000000000cf0e8  /apex/com.android.runtime/lib64/bionic/libc.so (__rt_sigtimedwait+8)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 00000000000905b4  /apex/com.android.runtime/lib64/bionic/libc.so (sigwait+68)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 00000000004dd27c  /apex/com.android.runtime/lib64/libart.so (art::SignalCatcher::WaitForSignal(art::Thread*, art::SignalSet&)+420)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 00000000004dbba4  /apex/com.android.runtime/lib64/libart.so (art::SignalCatcher::Run(void*)+292)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 00000000000e3b24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 0000000000085330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   (no managed stack frames)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] "ADB-JDWP Connection Control Thread" prio=10 tid=8 WaitingInMainDebuggerLoop
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640408 self=0x7319c06400
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17599 nice=-20 cgrp=default sched=0/0 handle=0x7324f40d50
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 1734612 248616 13 ) utm=0 stm=0 core=7 HZ=100
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324e4a000-0x7324e4c000 stackSize=991KB
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17599/stack)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 00000000000cefe8  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+8)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000008dea0  /apex/com.android.runtime/lib64/bionic/libc.so (poll+88)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 0000000000008c98  /apex/com.android.runtime/lib64/libadbconnection.so (adbconnection::AdbConnectionState::RunPollLoop(art::Thread*)+816)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000000007094  /apex/com.android.runtime/lib64/libadbconnection.so (adbconnection::CallbackFunction(void*)+1076)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 00000000000e3b24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 0000000000085330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   (no managed stack frames)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642] "HeapTaskDaemon" prio=10 tid=9 WaitingForTaskProcessor
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a6420d8 self=0x73b7109800
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17600 nice=4 cgrp=default sched=0/0 handle=0x7324e3ad50
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 48308500 3319770 24 ) utm=3 stm=1 core=4 HZ=100
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324d38000-0x7324d3a000 stackSize=1039KB
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17600/stack)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 000000000008033c  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+28)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000014c094  /apex/com.android.runtime/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 000000000028fe5c  /apex/com.android.runtime/lib64/libart.so (art::gc::TaskProcessor::GetTask(art::Thread*)+508)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 00000000002906dc  /apex/com.android.runtime/lib64/libart.so (art::gc::TaskProcessor::RunAllTasks(art::Thread*)+92)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at dalvik.system.VMRuntime.runHeapTasks(Native method)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$HeapTaskDaemon.runInternal(Daemons.java:523)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$Daemon.run(Daemons.java:137)
+2020-09-05 12:03:11.143 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.run(Thread.java:919)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] "ReferenceQueueDaemon" prio=10 tid=10 Waiting
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640480 self=0x73b710b400
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17601 nice=4 cgrp=default sched=0/0 handle=0x7324d28d50
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 15152654 3404460 17 ) utm=1 stm=0 core=1 HZ=100
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324c26000-0x7324c28000 stackSize=1039KB
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17601/stack)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 000000000008033c  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+28)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000014c094  /apex/com.android.runtime/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 000000000040ef44  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+620)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 00000000004109d0  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+288)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Native method)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - waiting on <0x0f1d3904> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Object.java:442)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Object.java:568)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$ReferenceQueueDaemon.runInternal(Daemons.java:215)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - locked <0x0f1d3904> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$Daemon.run(Daemons.java:137)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.run(Thread.java:919)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] "FinalizerDaemon" prio=10 tid=11 Waiting
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a6404f8 self=0x73b71a2000
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17602 nice=4 cgrp=default sched=0/0 handle=0x7324c16d50
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 5118233 385500 14 ) utm=0 stm=0 core=0 HZ=100
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324b14000-0x7324b16000 stackSize=1039KB
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17602/stack)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 000000000008033c  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+28)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000014c094  /apex/com.android.runtime/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 000000000040ef44  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+620)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 00000000004109d0  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+288)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Native method)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - waiting on <0x03e8aeed> (a java.lang.Object)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Object.java:442)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:190)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - locked <0x03e8aeed> (a java.lang.Object)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:211)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:271)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$Daemon.run(Daemons.java:137)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.run(Thread.java:919)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] "FinalizerWatchdogDaemon" prio=10 tid=12 Sleeping
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640570 self=0x73b71a3c00
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17603 nice=4 cgrp=default sched=0/0 handle=0x7324b04d50
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 370692 1814692 5 ) utm=0 stm=0 core=1 HZ=100
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7324a02000-0x7324a04000 stackSize=1039KB
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17603/stack)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 0000000000080340  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000014c4d0  /apex/com.android.runtime/lib64/libart.so (art::ConditionVariable::TimedWait(art::Thread*, long, int)+168)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 000000000040ef58  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+640)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 00000000004109d0  /apex/com.android.runtime/lib64/libart.so (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+288)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.sleep(Native method)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - sleeping on <0x07ace122> (a java.lang.Object)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.sleep(Thread.java:440)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   - locked <0x07ace122> (a java.lang.Object)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.sleep(Thread.java:356)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$FinalizerWatchdogDaemon.sleepForMillis(Daemons.java:383)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:411)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:323)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Daemons$Daemon.run(Daemons.java:137)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Thread.run(Thread.java:919)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] "Binder:17587_1" prio=10 tid=13 Native
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a6405e8 self=0x73285d8800
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17604 nice=0 cgrp=default sched=0/0 handle=0x73248f4d50
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 12786463 15551613 52 ) utm=1 stm=0 core=4 HZ=100
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x73247fe000-0x7324800000 stackSize=991KB
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17604/stack)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 00000000000cefa4  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+4)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000008bde4  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+132)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 00000000000588f4  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+260)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000000058ad0  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 000000000005929c  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+60)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 000000000007f918  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #06 pc 00000000000137a4  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+284)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #07 pc 00000000000f1854  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+140)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #08 pc 00000000000e3b24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #09 pc 0000000000085330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   (no managed stack frames)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642] "Binder:17587_2" prio=10 tid=14 Native
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | group="" sCount=1 dsCount=0 flags=1 obj=0x1a640660 self=0x7319cf3c00
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17605 nice=0 cgrp=default sched=0/0 handle=0x73247ecd50
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 31099540 16352385 66 ) utm=2 stm=0 core=4 HZ=100
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x73246f6000-0x73246f8000 stackSize=991KB
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17605/stack)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 00000000000cefa4  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+4)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #01 pc 000000000008bde4  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+132)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 00000000000588f4  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+260)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000000058ad0  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 000000000005929c  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+60)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 000000000007f918  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #06 pc 00000000000137a4  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+284)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #07 pc 00000000000f1854  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+140)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #08 pc 00000000000e3b24  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #09 pc 0000000000085330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+2020-09-05 12:03:11.144 17587-17587/[Package경로가림]: runtime.cc:642]   native: #04 pc 000000000005929c  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+60)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 0000000000080340  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   at libcore.io.ForwardingOs.poll(ForwardingOs.java:169)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   at m.client.android.library.core.lws.webserver.WebServer.run(WebServer.java:94)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   native: #05 pc 00000000000137a4  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+284)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   | held mutexes=
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+2020-09-05 12:03:11.145 17587-17587/[Package경로가림]: runtime.cc:642]   native: #00 pc 00000000000cee68  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+8)
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   - waiting on an unknown object
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642] 
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17636/stack)
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   at android.os.HandlerThread.run(HandlerThread.java:67)
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   kernel: (couldn't read /proc/self/task/17645/stack)
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   | state=S schedstat=( 148382995 46734960 191 ) utm=11 stm=3 core=1 HZ=100
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000001f20ae4  /data/app/com.google.android.webview-qtZ0fK2pRnM116ShptNn4Q==/base.apk!libmonochrome.so (offset 2c4000) (???)
+2020-09-05 12:03:11.146 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17667 nice=0 cgrp=default sched=0/0 handle=0x72aa2add50
+2020-09-05 12:03:11.147 17587-17587/[Package경로가림]: runtime.cc:642]   - waiting on <0x038067b3> (a java.lang.Object)
+2020-09-05 12:03:11.147 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17649 nice=0 cgrp=default sched=0/0 handle=0x72b179ed50
+2020-09-05 12:03:11.147 17587-17587/[Package경로가림]: runtime.cc:642]   native: #03 pc 0000000001f20ae4  /data/app/com.google.android.webview-qtZ0fK2pRnM116ShptNn4Q==/base.apk!libmonochrome.so (offset 2c4000) (???)
+2020-09-05 12:03:11.147 17587-17587/[Package경로가림]: runtime.cc:642]   at Wi.run(chromium-TrichromeWebViewGoogle.aab-stable-1:2)
+2020-09-05 12:03:11.147 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x728b198000-0x728b19a000 stackSize=1039KB
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   native: #02 pc 00000000000e30d0  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+120)
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   at java.lang.Object.wait(Native method)
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   at android.os.MessageQueue.nativePollOnce(Native method)
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   | sysTid=17772 nice=0 cgrp=default sched=0/0 handle=0x732092dd50
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   | stack=0x7ffdefe000-0x7ffdf00000 stackSize=8192KB
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   native: #06 pc 0000000000379554  /apex/com.android.runtime/lib64/libart.so (art::JavaVMExt::JniAbortV(char const*, char const*, std::__va_list)+108)
+2020-09-05 12:03:11.148 17587-17587/[Package경로가림]: runtime.cc:642]   native: #13 pc 0000000000140350  /apex/com.android.runtime/lib64/libart.so (art_quick_generic_jni_trampoline+144)
+2020-09-05 12:03:11.149 17587-17587/[Package경로가림]: runtime.cc:642]   native: #27 pc 00000000005a3948  /apex/com.android.runtime/lib64/libart.so (MterpInvokeSuper+2312)
+2020-09-05 12:03:11.149 17587-17587/[Package경로가림]: runtime.cc:642]   native: #42 pc 00000000005a5838  /apex/com.android.runtime/lib64/libart.so (MterpInvokeStatic+1136)
+2020-09-05 12:03:11.149 17587-17587/[Package경로가림]: runtime.cc:642]   native: #63 pc 00000000002dedc4  /apex/com.android.runtime/lib64/libart.so (bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+900)
+2020-09-05 12:03:11.387 17587-17587/[Package경로가림] A/libc: Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 17587 ([Package경로가림]), pid 17587 ([Package경로가림])
+
+
 ## 추가중...
