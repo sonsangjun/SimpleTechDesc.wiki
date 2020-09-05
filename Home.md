@@ -1,1 +1,1 @@
-Welcome to the SimpleTechDesc wiki!
+나중에 혹시 참고할지 몰라서 남겨놓습니다~
