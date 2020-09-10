@@ -58,4 +58,22 @@ ps. 추가시, Configuration을 잘모르겠다면, implemetation으로 선택�
 
 ```
 
+## gradle-wrapper 로컬 설정
+> gradle-..-all.zip 파일을 로컬에 세팅한 경우<br>
+
+gradle파일을 적당한 위치에 두고, <br>
+(ex. D:\gradle-5.4.1-all.zip)
+<p>
+androidStudio프로젝트의 gradle-wrapper.properties 파일을 수정한다.<br>
+
+<p>
+
+|수정항목|내용|
+|---|---|
+|distributionUrl  | file\:/d:/gradle-5.4.1-all.zip |
+
+<p>
+
+gradle sync를 진행한다.
+
 ## 추가중...
