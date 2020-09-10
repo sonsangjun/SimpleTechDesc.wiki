@@ -99,4 +99,13 @@ android {
 참고 : https://stackoverflow.com/questions/37250493/could-not-find-method-android-for-arguments
 
 <p>
+
+## Failed to parse XML in AndroidManifest.xml
+> 1. 먼저 xml태그가 잘 닫혀있는지 확인 <br>
+> 2. 가끔 build.gradle 과 헷갈려서 주석을 <!-- --> 이 아닌 //로 달아놓은 경우가 있다.<br>
+>    확인해서 수정할 것.(어떤 개발자가 주석을 저렇게 달아서 계속 헤맸다.)
+<p>
+참고 : https://stackoverflow.com/questions/55771062/how-to-solve-failed-to-parse-xml-in-androidmanifest-xml
+<p>
+
 ## 추가중...
