@@ -100,3 +100,30 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
 ```
 
 결론 : Unix(LE)로 개행(줄바꿈)하는 파일로 lic파일을 교체한다.
+
+
+## Plugin 적용
+> HttpPlugin같이 MorpheusPlugin을 상속받는 Class를 등록하려면 절차가 있다.<br>
+
+```xml
+
+0. 대상이 HttpPlugin.java 인경우 (MorhpeusPlugin을 상속받는)
+
+1. HttpPlugin.java 파일과 그놈과 연관된 모든 Java,jar를 Import한다.
+   해당파일과 엮인것도 있고,
+   ExtendWNInterface에 빠진 Method도 넣어야한다. (HttpPlugin.java가 호출하는)
+
+   jar는 프로젝트 속성에서 Java Build Path를 수정한다. (추가 뿐만 아니라 order export도 체크해야한다.)
+
+2. Manifest.xml 에 추가한다.
+   추가위치는 <plugin> ... </plugin> 사이다.
+
+   <plugin>
+     <path> com.aaa.bbb.ccc.plugin.HttpPlugin </path>
+   </plugin>   
+
+3. Build한다.
+4. App의 Inspect를 통해 M.excute("함수명",{...}); // {...}는 파라메터
+   테스트 한다. 대부분 success, fail을 통해 콜백함수를 호출한다.
+
+```
