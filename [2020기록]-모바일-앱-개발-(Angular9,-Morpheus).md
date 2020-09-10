@@ -122,7 +122,7 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
      <path> com.aaa.bbb.ccc.plugin.HttpPlugin </path>
    </plugin>   
 
-3. Build한다.
+3. Build And install 한다.
 4. App의 Inspect를 통해 M.excute("함수명",{...}); // {...}는 파라메터
    테스트 한다. 대부분 success, fail을 통해 콜백함수를 호출한다.
 
