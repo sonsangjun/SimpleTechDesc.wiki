@@ -76,4 +76,27 @@ androidStudio프로젝트의 gradle-wrapper.properties 파일을 수정한다.<b
 
 gradle sync를 진행한다.
 
+
+## Could not find method android() for arguments
+> build.gradle 설정확인필요 <br>
+
+```xml
+// build.gradle 에 아래 문구가 있는지 확인한다.
+
+apply plugin: "com.android.application"
+
+
+// 있으면 android {...} 블록이 정의되어있는지 확인한다.
+// 아래처럼 정의되어 있어야 한다.
+
+android {
+    compileSdkVersion 17
+    buildToolsVersion '23.0.0'
+}
+
+```
+
+참고 : https://stackoverflow.com/questions/37250493/could-not-find-method-android-for-arguments
+
+<p>
 ## 추가중...
