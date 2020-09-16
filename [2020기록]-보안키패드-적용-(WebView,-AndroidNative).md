@@ -16,7 +16,30 @@
 
 
 
+# 개발중에...
 
+## WebView에서 보안키패드Activity (nprotect)
+> WebView의 InputTag를 터치시, 보안키패드가 포함된 액티비티가 나타난다.<br>
+> 하지만, 그 액티비티 설계도를 어디서 setContent하는지 java코드에 나와 있지 않다.<br>
+> 아래 내용은 먼 미래에 참고할지 모르는 내용을 적어놓는다.<br>
+<p>
+
+```xml
+// example코드 기준
+0 .@javascriptinterface로 등록된 WebviewActivity의 setKeyCrypt를 호출시
+1. setKeyCrypt의 keypadMngHelper.configureInputBoxAndStart 호출
+2. IxKeypadManageHelper의 this.a 호출
+3. a에서 Intent var3 생성, 대상 Activity는 IxCustomInputActivity
+4. IxCustomInputActivity의 onCreate 내 int var4에 this.b.getIdentifier를 통해 zix_custom_input.xml 정보 삽입
+5. this.setContentView(var4)를 통해 액티비티 생성 (흔히 보는 테스트 보안키패드 화면)
+
+2번부터는 class내부를 살펴본 내용으로,
+라이브러리 영역이라서 더 이상 확인은 불가능하다.
+
+결론은 액티비티를 다른 걸로 갈아끼우기는 어렵고, zix_custom_input.xml 파일을 수정해야한다.
+(설계상)
+
+```
 
 
 # 문제내용
