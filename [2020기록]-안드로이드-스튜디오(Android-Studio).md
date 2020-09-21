@@ -108,4 +108,17 @@ android {
 참고 : https://stackoverflow.com/questions/55771062/how-to-solve-failed-to-parse-xml-in-androidmanifest-xml
 <p>
 
+## Invalid ID 0x00000000.
+
+> 위의 오류와 함께.<br>
+> Java.lang.RuntimeException : Unable to start activity ComponentInfo{블라블라...} : android.content.res.Resources$NotFoundException:...<br>
+> 오류메시지가 나타나면.<br>
+> <p>
+> res폴더하위 layout에 Activity에 대한 설계(xml)파일이 빠져있는지 먼저 확인한다.<br>
+> <p>
+> 해당오류의 이유는.<br>
+> 액티비티에서 setContentView를 하려는데, R.id 에 해당하는 xml파일을 못찾아서 발생하는 오류이기 때문이다.
+
+<p>
+
 ## 추가중...
