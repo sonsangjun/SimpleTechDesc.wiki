@@ -10,6 +10,305 @@
 <br/><br/>
 
 # 2. 내용
+## Selector클릭시, $event Object내용
+> angular9기준, 파라메터에 명시적으로 $event를 준 경우<br>
+> Input같은 Tag에 focus이벤트를 걸어두고 포커싱을 줄때 들어오는 파라메터<br>
+
+```xml
+Arguments [FocusEvent, callee: (...), Symbol(Symbol.iterator): ƒ]
+0: FocusEvent
+bubbles: false
+cancelBubble: false
+cancelable: false
+composed: true
+currentTarget: null
+defaultPrevented: false
+detail: 0
+eventPhase: 0
+isTrusted: true
+path: (10) [input.ng-pristine.ng-valid.ng-touched, p, div.login_box, div#content.pd32, viw-login, app-root, body, html, document, Window]
+relatedTarget: input.ng-pristine.ng-valid.ng-touched
+returnValue: true
+sourceCapabilities: InputDeviceCapabilities {firesTouchEvents: true}
+srcElement: input.ng-pristine.ng-valid.ng-touched
+	accept: ""
+	accessKey: ""
+	align: ""
+	alt: ""
+	ariaAtomic: null
+	ariaAutoComplete: null
+	ariaBusy: null
+	ariaChecked: null
+	ariaColCount: null
+	ariaColIndex: null
+	ariaColSpan: null
+	ariaCurrent: null
+	ariaDescription: null
+	ariaDisabled: null
+	ariaExpanded: null
+	ariaHasPopup: null
+	ariaHidden: null
+	ariaKeyShortcuts: null
+	ariaLabel: null
+	ariaLevel: null
+	ariaLive: null
+	ariaModal: null
+	ariaMultiLine: null
+	ariaMultiSelectable: null
+	ariaOrientation: null
+	ariaPlaceholder: null
+	ariaPosInSet: null
+	ariaPressed: null
+	ariaReadOnly: null
+	ariaRelevant: null
+	ariaRequired: null
+	ariaRoleDescription: null
+	ariaRowCount: null
+	ariaRowIndex: null
+	ariaRowSpan: null
+	ariaSelected: null
+	ariaSort: null
+	ariaValueMax: null
+	ariaValueMin: null
+	ariaValueNow: null
+	ariaValueText: null
+	assignedSlot: null
+	attributeStyleMap: StylePropertyMap {size: 0}
+	attributes: NamedNodeMap {0: _ngcontent-nmw-c69, 1: type, 2: maxlength, 3: placeholder, 4: ng-reflect-maxlength, 5: ng-reflect-model, 6: class, _ngcontent-nmw-c69: _ngcontent-nmw-c69, type: type, maxlength: maxlength, placeholder: placeholder, ng-reflect-maxlength: ng-reflect-maxlength, …}
+	autocapitalize: ""
+	autocomplete: ""
+	autofocus: false
+	baseURI: "https://localhost:4200/"
+	checked: false
+	childElementCount: 0
+	childNodes: NodeList []
+	children: HTMLCollection []
+	classList: DOMTokenList(3) ["ng-pristine", "ng-valid", "ng-touched", value: "ng-pristine ng-valid ng-touched"]
+	className: "ng-pristine ng-valid ng-touched"
+	clientHeight: 50
+	clientLeft: 0
+	clientTop: 0
+	clientWidth: 294
+	contentEditable: "inherit"
+	dataset: DOMStringMap {}
+	defaultChecked: false
+	defaultValue: ""
+	dir: ""
+	dirName: ""
+	disabled: false
+	draggable: false
+	elementTiming: ""
+	enterKeyHint: ""
+	files: null
+	firstChild: null
+	firstElementChild: null
+	form: null
+	formAction: "https://localhost:4200/login"
+	formEnctype: ""
+	formMethod: ""
+	formNoValidate: false
+	formTarget: ""
+	height: 0
+	hidden: false
+	id: ""
+	incremental: false
+	indeterminate: false
+	innerHTML: ""
+	innerText: ""
+	inputMode: ""
+	isConnected: true
+	isContentEditable: false
+	labels: NodeList []
+	lang: ""
+	lastChild: null
+	lastElementChild: null
+	list: null
+	localName: "input"
+	max: ""
+	maxLength: 20
+	min: ""
+	minLength: -1
+	multiple: false
+	name: ""
+	namespaceURI: "http://www.w3.org/1999/xhtml"
+	nextElementSibling: null
+	nextSibling: null
+	nodeName: "INPUT"
+	nodeType: 1
+	nodeValue: null
+	nonce: ""
+	offsetHeight: 50
+	offsetLeft: 33
+	offsetParent: div#content.pd32
+	offsetTop: 194
+	offsetWidth: 294
+	onabort: (...)
+	onanimationend: (...)
+	onanimationiteration: (...)
+	onanimationstart: (...)
+	onauxclick: (...)
+	onbeforecopy: (...)
+	onbeforecut: (...)
+	onbeforepaste: (...)
+	onbeforexrselect: null
+	onblur: (...)
+	oncancel: (...)
+	oncanplay: (...)
+	oncanplaythrough: (...)
+	onchange: (...)
+	onclick: (...)
+	onclose: (...)
+	oncontextmenu: (...)
+	oncopy: (...)
+	oncuechange: (...)
+	oncut: (...)
+	ondblclick: (...)
+	ondrag: (...)
+	ondragend: (...)
+	ondragenter: (...)
+	ondragleave: (...)
+	ondragover: (...)
+	ondragstart: (...)
+	ondrop: (...)
+	ondurationchange: (...)
+	onemptied: (...)
+	onended: (...)
+	onerror: (...)
+	onfocus: (...)
+	onformdata: null
+	onfullscreenchange: (...)
+	onfullscreenerror: (...)
+	ongotpointercapture: (...)
+	oninput: (...)
+	oninvalid: (...)
+	onkeydown: (...)
+	onkeypress: (...)
+	onkeyup: (...)
+	onload: (...)
+	onloadeddata: (...)
+	onloadedmetadata: (...)
+	onloadstart: (...)
+	onlostpointercapture: (...)
+	onmousedown: (...)
+	onmouseenter: (...)
+	onmouseleave: (...)
+	onmousemove: (...)
+	onmouseout: (...)
+	onmouseover: (...)
+	onmouseup: (...)
+	onmousewheel: (...)
+	onpaste: (...)
+	onpause: (...)
+	onplay: (...)
+	onplaying: (...)
+	onpointercancel: (...)
+	onpointerdown: (...)
+	onpointerenter: (...)
+	onpointerleave: (...)
+	onpointermove: (...)
+	onpointerout: (...)
+	onpointerover: (...)
+	onpointerrawupdate: null
+	onpointerup: (...)
+	onprogress: (...)
+	onratechange: (...)
+	onreset: (...)
+	onresize: (...)
+	onscroll: (...)
+	onsearch: (...)
+	onseeked: (...)
+	onseeking: (...)
+	onselect: (...)
+	onselectionchange: (...)
+	onselectstart: (...)
+	onstalled: (...)
+	onsubmit: (...)
+	onsuspend: (...)
+	ontimeupdate: (...)
+	ontoggle: (...)
+	ontouchcancel: (...)
+	ontouchend: (...)
+	ontouchmove: (...)
+	ontouchstart: (...)
+	ontransitionend: (...)
+	onvolumechange: (...)
+	onwaiting: (...)
+	onwebkitanimationend: (...)
+	onwebkitanimationiteration: (...)
+	onwebkitanimationstart: (...)
+	onwebkitfullscreenchange: (...)
+	onwebkitfullscreenerror: (...)
+	onwebkittransitionend: (...)
+	onwheel: (...)
+	outerHTML: "<input _ngcontent-nmw-c69="" type="password" maxlength="20" placeholder="비밀번호" ng-reflect-maxlength="20" ng-reflect-model="Abllife1!" class="ng-pristine ng-valid ng-touched">"
+	outerText: ""
+	ownerDocument: document
+	parentElement: p
+	parentNode: p
+	part: DOMTokenList [value: ""]
+	pattern: ""
+	placeholder: "비밀번호"
+	prefix: null
+	previousElementSibling: null
+	previousSibling: null
+	readOnly: false
+	required: false
+	scrollHeight: 50
+	scrollLeft: 0
+	scrollTop: 0
+	scrollWidth: 294
+	selectionDirection: "forward"
+	selectionEnd: 9
+	selectionStart: 9
+	shadowRoot: null
+	size: 20
+	slot: ""
+	spellcheck: true
+	src: ""
+	step: ""
+	style: CSSStyleDeclaration {alignContent: "", alignItems: "", alignSelf: "", alignmentBaseline: "", all: "", …}
+	tabIndex: 0
+	tagName: "INPUT"
+	textContent: ""
+	title: ""
+	translate: true
+	type: "password"
+	useMap: ""
+	validationMessage: ""
+	validity: ValidityState {valueMissing: false, typeMismatch: false, patternMismatch: false, tooLong: false, tooShort: false, …}
+	value: "Abllife1!"
+	valueAsDate: null
+	valueAsNumber: NaN
+	webkitEntries: []
+	webkitdirectory: false
+	width: 0
+	willValidate: true
+	__ngContext__: LComponentView_LoginComponent(368) [viw-login, TView, 147, LRootView(31), null, null, TNode, LCleanup(107), LoginComponent, {…}, AnimationRendererFactory, BaseAnimationRenderer, null, LContainer(11), LComponentView_Macm0208pComponent(64), LRootView(31), LComponentView_LoginComponent(368), null, 0, LQueries_, div#content.pd32, strong.certi_tit, text, div.login_box, p, input.ng-pristine.ng-valid.ng-touched, input.ng-pristine.ng-valid.ng-touched, p, input.ng-pristine.ng-valid.ng-touched, input.ng-pristine.ng-valid.ng-touched, div.login_util, input#id_memory.ng-untouched.ng-pristine.ng-valid, label, text, LContainer(11), button.btn_chg, text, LContainer(11), div.login_type, ul, li, button.shield, span, text, li, button.hphone, span, text, li, button.pattern, span, text, li, button.finger, span, text, section#pop-select-alternate.ui-popup, div.pop_slide.type_list.active, div.pop_head, strong.tit, text, div.pop_content, div.ect_login, div.etc_login_list, ul.li_link, LContainer(11), LContainer(11), LContainer(11), LContainer(11), div.btn_area, button.pop_close.m_under, text, section#pop-mdm-not-owner.ui-popup, div.pop_modal.modal_notice.no_scroll, div.pop_inner.active, div.pop_head, strong.tit, text, div.pop_content, div.main_noti.mb20, text, br, text, br, text, br, text, br, text, br, br, text, button.pop_close, text, section#pop-notice.ui-popup, div.pop_modal.modal_notice.no_scroll, div.pop_inner.active, div.pop_head, strong.tit, text, …]
+	__zone_symbol__blurfalse: [ZoneTask]
+	__zone_symbol__compositionendfalse: [ZoneTask]
+	__zone_symbol__compositionstartfalse: [ZoneTask]
+	__zone_symbol__focusfalse: [ZoneTask]
+	__zone_symbol__inputfalse: [ZoneTask]
+	__zone_symbol__ngModelChangefalse: [ZoneTask]
+	__proto__: HTMLInputElement
+target: input.ng-pristine.ng-valid.ng-touched
+timeStamp: 4219.314999994822
+type: "focus"
+view: Window {parent: Window, opener: null, top: Window, length: 0, frames: Window, …}
+which: 0
+__proto__: FocusEvent
+callee: (...)
+length: 1
+Symbol(Symbol.iterator): ƒ values()
+get callee: ƒ ()
+set callee: ƒ ()
+__proto__: Object
+```
+
+
+<br/>
+
+# 3. 문제
 
 ## Unable to resolve target 'android-26'
 > 안드로이드SDK중 26버젼에 해당하는 SDK가 깔려있지 않아 생기는 문제.
