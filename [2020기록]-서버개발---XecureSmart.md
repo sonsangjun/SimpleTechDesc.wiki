@@ -73,19 +73,19 @@ java.lang.UnsatisfiedLinkError: com.hsecure.XecureAnySign.server.service.core.XN
 ```xml
 
 // 안되던것.
-09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - ## XecureConfig 내용 조회 완료.
-09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 new VidVerifier(xecureConfig)
-09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 finally :
+09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - ## XecureConfig 내용 조회 완료.
+09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 new VidVerifier(xecureConfig)
+09:14:15.709 [ajp-nio-10.10.20.178-8009-exec-1] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 finally :
 09:14:15.710 [ajp-nio-10.10.20.178-8009-exec-1] INFO  [c.a.m.o.c.i.AuthCheckInterceptor] afterCompletion - afterCompletion
-09:14:19.489 [ajp-nio-10.10.20.178-8009-exec-2] WARN  [com.abllife.map.com.eai.EaiService] getEaiLocalTrans - eaiLocalTrans은 [N]
-09:14:19.489 [ajp-nio-10.10.20.178-8009-exec-2] INFO  [com.abllife.map.com.eai.EaiService] getLogicalQueueName - 지정한 정보가 없어 설정값을 사용을 시도합니다.
+09:14:19.489 [ajp-nio-10.10.20.178-8009-exec-2] WARN  [com.[회사명].map.com.eai.EaiService] getEaiLocalTrans - eaiLocalTrans은 [N]
+09:14:19.489 [ajp-nio-10.10.20.178-8009-exec-2] INFO  [com.[회사명].map.com.eai.EaiService] getLogicalQueueName - 지정한 정보가 없어 설정값을 사용을 시도합니다.
 
 // 되는로그
-10:19:10.022 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - ## XecureConfig 내용 조회 완료.
-10:19:10.022 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 new VidVerifier(xecureConfig)
-10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 시작 vidVerifier.ServerCert()
-10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 완료.
-10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.abllife.map.com.cert.CertService] getServerCert - cert get : -----BEGIN CERTIFICATE-----
+10:19:10.022 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - ## XecureConfig 내용 조회 완료.
+10:19:10.022 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 new VidVerifier(xecureConfig)
+10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 시작 vidVerifier.ServerCert()
+10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - getServerCert 인증서 가져오기 프로세스 완료.
+10:19:10.030 [ajp-nio-10.10.20.178-8009-exec-9] DEBUG [com.[회사명].map.com.cert.CertService] getServerCert - cert get : -----BEGIN CERTIFICATE-----
 MIIDqzCCApOgAwIBAgICDU4wDQYJKoZIhvcNAQEFBQAwgZIxCzAJBgNVBAYTAktS
 MR4wHAYDVQQKExVTb2Z0Zm9ydW0gQ29ycG9yYXRpb24xHjAcBgNVBAsTFVNlY3Vy
 aXR5IFJORCBEaXZpc2lvbjEcMBoGA1UEAxMTU29mdGZvcnVtIFB1YmxpYyBDQTEl
