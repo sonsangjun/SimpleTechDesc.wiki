@@ -139,4 +139,27 @@ Only 자바코드라면 상관없지만, 네이티브(so, dll)같은 파일은 �
 
 <p>
 
+
+# 문제
+## 앱이 설치되지 않았습니다.
+### 1. 대중적인 옵션
+> 대부분은 안드로이드8 이상부터 구글의 보안정책변경으로 인해 발생하는 문제로 정의하고 있다.<br>
+> 아래 URL 참고<br>
+> https://doctorson0309.tistory.com/532 <br>
+> https://www.google.com/search?rlz=1C1GCEU_koKR902KR902&q=%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C+10+%EC%95%B1%EC%9D%B4+%EC%84%A4%EC%B9%98%EB%90%98%EC%A7%80+%EC%95%8A%EC%95%98%EC%8A%B5%EB%8B%88%EB%8B%A4&sa=X&ved=2ahUKEwi8gtn5sKHsAhXSA4gKHbLBAScQ1QIoAXoECAsQAg&biw=1680&bih=939 <br>
+
+<p>
+
+### 2. 앱을 생성하는 방식 변경
+> 위의 방법으로 해결되지 않은상황에서 찾은 방법 <br>
+> 환경 : AndroidStudio <br>
+
+```xml
+메뉴 -> Build -> Build Bundle(s) / APK(s) -> Build APK(s)
+
+로 생성시, 용량이 조금 더 늘어나지만 ( 경험상 20% )
+테스트 폰 상관없이 설치하는데 '타이틀'의 오류가 나지 않았다.
+```
+
+
 ## 추가중...
