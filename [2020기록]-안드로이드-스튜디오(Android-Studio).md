@@ -18,7 +18,7 @@
 C:\android-studio\
 C:\workspace\
 
-C:\User\{사용자}\AppData\Local\Android\   ==> 통째로 옮겨야 한다. (안에 SDK가 있다.)
+C:\User\{사용자}\AppData\Local\Android\   ==> 통째로 옮겨야 한다. (안에 SDK가 있다.)(핵심은 SDK폴더이다. 다른건 복사안하더라도 SDK폴더는 복사해야한다.)
 C:\User\{사용자}\.android\
 C:\User\{사용자}\.AndroidStudio4.0\  ==> 4.0일수도 있고 버젼이 살짝 다르다.
 C:\User\{사용자}\.gradle\   ==> 다른 프로젝트에서도 사용하고 있다면... 얘가 알아서 잘 구분해줄것이다.
