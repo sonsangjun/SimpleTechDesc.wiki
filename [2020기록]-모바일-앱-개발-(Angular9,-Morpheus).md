@@ -439,7 +439,7 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
 -- 위의 세개는 모피어스 사이트에서 확인하는 공통사항이다. 
    아래는 본인이 삽질하다 찾은 사항이다.
 
-4. 만약, 안드로이드 로그에 file:///android_assets/.../intro.html 가 보인다면.
+4. 만약, 안드로이드 로그에 file:///android_assets/.../index.html 가 보인다면. (index.html은 intro.html에서 리소스 업데이트 성공시 이동하는 사이트)
    APP생성전에 assets 폴더 내에 모피어스JS와 intro.html만 제외하고 전부 제거한다.
    
    모피어스 내부로직을 알 수 없지만, data/{{appPackagePath}}/files/res/www/... 폴더를 참고하기 전에,
