@@ -139,6 +139,50 @@ Only 자바코드라면 상관없지만, 네이티브(so, dll)같은 파일은 �
 
 <p>
 
+## Gradle빌드시 release, debug 설정
+> APK생성시, 옵션을 줘서 배포용, 디버그용을 분리할 수 있다.<br>
+> 아래 참고.<br>
+
+```xml
+//File : build.gradle
+
+android {
+ ...
+
+buildTypes {
+  release { 
+   debuggable false
+  }
+
+  debug {
+   debuggable true
+  }
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+// buildTypes에 release, debug같이 정의를 하면, APK생성시 참조 및 반영된다.
+// 특히, chromeDebug같은 옵션을 사용하는 경우. 배포용으로는 false를 줄 수 있도록 로직을 구성할 수 있다.
+// Activity.java
+public void onCreate(Bundle savedInstanceState) {
+ ...
+
+ // Build.gradle에 설정된 DEBUG값을 체크하여 배포판에서는 디버깅을 막을 수 있다.
+ if(BuildConfig.DEBUG){
+    WebView.setWebContentsDebuggingEnabled(true);
+ }
+
+ // 킷캣이상 체크가 필요한 경우.
+ if(BuildConfig.DEBUG && Build.VERSION.SDK_INT > Build.VERSION_CODES.KITKAT){
+    WebView.setWebContentsDebuggingEnabled(true);
+ }
+
+
+   ...
+}
+
+```
+
+<p>
 
 # 문제
 ## 앱이 설치되지 않았습니다.
