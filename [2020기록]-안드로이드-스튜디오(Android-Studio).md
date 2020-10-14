@@ -77,48 +77,6 @@ androidStudio프로젝트의 gradle-wrapper.properties 파일을 수정한다.<b
 gradle sync를 진행한다.
 
 
-## Could not find method android() for arguments
-> build.gradle 설정확인필요 <br>
-
-```xml
-// build.gradle 에 아래 문구가 있는지 확인한다.
-
-apply plugin: "com.android.application"
-
-
-// 있으면 android {...} 블록이 정의되어있는지 확인한다.
-// 아래처럼 정의되어 있어야 한다.
-
-android {
-    compileSdkVersion 17
-    buildToolsVersion '23.0.0'
-}
-
-```
-
-참고 : https://stackoverflow.com/questions/37250493/could-not-find-method-android-for-arguments
-
-<p>
-
-## Failed to parse XML in AndroidManifest.xml
-> 1. 먼저 xml태그가 잘 닫혀있는지 확인 <br>
-> 2. 가끔 build.gradle 과 헷갈려서 주석을 <!-- --> 이 아닌 //로 달아놓은 경우가 있다.<br>
->    확인해서 수정할 것.(어떤 개발자가 주석을 저렇게 달아서 계속 헤맸다.)
-<p>
-참고 : https://stackoverflow.com/questions/55771062/how-to-solve-failed-to-parse-xml-in-androidmanifest-xml
-<p>
-
-## Invalid ID 0x00000000.
-
-> 위의 오류와 함께.<br>
-> Java.lang.RuntimeException : Unable to start activity ComponentInfo{블라블라...} : android.content.res.Resources$NotFoundException:...<br>
-> 오류메시지가 나타나면.<br>
-> <p>
-> res폴더하위 layout에 Activity에 대한 설계(xml)파일이 빠져있는지 먼저 확인한다.<br>
-> <p>
-> 해당오류의 이유는.<br>
-> 액티비티에서 setContentView를 하려는데, R.id 에 해당하는 xml파일을 못찾아서 발생하는 오류이기 때문이다.
-
 <p>
 
 ## 안드로이드 앱이 32/64bit 확인 및...
@@ -204,6 +162,50 @@ public void onCreate(Bundle savedInstanceState) {
 로 생성시, 용량이 조금 더 늘어나지만 ( 경험상 20% )
 테스트 폰 상관없이 설치하는데 '타이틀'의 오류가 나지 않았다.
 ```
+<p>
+
+
+## Could not find method android() for arguments
+> build.gradle 설정확인필요 <br>
+
+```xml
+// build.gradle 에 아래 문구가 있는지 확인한다.
+
+apply plugin: "com.android.application"
+
+
+// 있으면 android {...} 블록이 정의되어있는지 확인한다.
+// 아래처럼 정의되어 있어야 한다.
+
+android {
+    compileSdkVersion 17
+    buildToolsVersion '23.0.0'
+}
+
+```
+
+참고 : https://stackoverflow.com/questions/37250493/could-not-find-method-android-for-arguments
+
+<p>
+
+## Failed to parse XML in AndroidManifest.xml
+> 1. 먼저 xml태그가 잘 닫혀있는지 확인 <br>
+> 2. 가끔 build.gradle 과 헷갈려서 주석을 <!-- --> 이 아닌 //로 달아놓은 경우가 있다.<br>
+>    확인해서 수정할 것.(어떤 개발자가 주석을 저렇게 달아서 계속 헤맸다.)
+<p>
+참고 : https://stackoverflow.com/questions/55771062/how-to-solve-failed-to-parse-xml-in-androidmanifest-xml
+<p>
+
+## Invalid ID 0x00000000.
+
+> 위의 오류와 함께.<br>
+> Java.lang.RuntimeException : Unable to start activity ComponentInfo{블라블라...} : android.content.res.Resources$NotFoundException:...<br>
+> 오류메시지가 나타나면.<br>
+> <p>
+> res폴더하위 layout에 Activity에 대한 설계(xml)파일이 빠져있는지 먼저 확인한다.<br>
+> <p>
+> 해당오류의 이유는.<br>
+> 액티비티에서 setContentView를 하려는데, R.id 에 해당하는 xml파일을 못찾아서 발생하는 오류이기 때문이다.
 
 
 ## 추가중...
