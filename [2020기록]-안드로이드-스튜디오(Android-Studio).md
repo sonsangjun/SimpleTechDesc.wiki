@@ -142,6 +142,46 @@ public void onCreate(Bundle savedInstanceState) {
 
 <p>
 
+## 3rd Party 라이브러리 자원 위치.
+
+```xml
+안드로이드 폴더 구조를 보면, root하위에 'res'폴더가 있다.
+그 하위에 anim, drawable-hdpi, ... ,layout 등등이 존재한다.
+(또, 그 하위에 자잘한 파일들이 정~말 많다.)
+
+솔루션 업체에서 제공해주는 파일에도 그러한 자원이 포함되어있다.
+이걸 모두 'res'에 뚜드러 막으면 나중에 운영유지하기가 곤란하다.
+
+그래서, 솔루션 업체의 'res'는 따로 분리해 관리가 필요하다.
+
+예를 들어,
+앱백신(Vaccine)이라면,
+
+1. res는 'resVaccine'로 따로 명칭을 두어 안드로이드 프로젝트 root하위에 둔다.
+2. 이 리소스를 build.gradle에 등록해둔다.
+   android { 
+      compileSdkVersion 28
+
+      ...
+
+      sourceSets {
+         main {
+           manifest.srcFile 'AndroidManifest.xml'
+           java.scrDirs = ['src']
+
+           ...
+
+           res.srcDirs = ['res', 'resVaccine']   // <== 이 부분이다. 자원이 하나라면 'res'만 쓰면 되고, 
+                                                 // 점점 늘어나면 ','로 구분하여 폴더명을 넣어주면 된다.
+         } // main
+        }  // sourceSets
+       }   // android
+
+// 자세한 건, build.gradle에 대해 구글링을 하면 된다.
+```
+
+<p>
+
 # 문제
 ## 앱이 설치되지 않았습니다.
 ### 1. 대중적인 옵션
