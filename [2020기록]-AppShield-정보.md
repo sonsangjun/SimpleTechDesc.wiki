@@ -13,6 +13,11 @@
 <p>
 
 # 2. 내용
+## 개요
+> 일반적으로 Native에 코드를 구현하고, WebView의 특정시점에 해당 함수를 호출한다. (JavascriptInterface) <br>
+> 물론, App이 동작하자마자 실행해도 되긴 하는 것 같은데, <br>
+> 위와 같이 하는 이유가 WebView상에서 흐름을 제어하기 위해서 인걸로 보인다.<br>
+
 ## 동작구조.
 
 ```xml
@@ -45,10 +50,21 @@
  (# 안드로이드Client/Native라 적어놓은 이유는, 일반적으로 Client에서 처리하지만, 간혹 Native에서 처리하기를 원하는 고객이 존재하기 때문이다.)
 
  1. 1차인증에서 받은 값인 SessionId와 token을 [Biz Was]로 전송한다.
- 
+ 2. [Biz Was]서버에서 [AppShield Was]에게 SessionId와 token값을 전송한다.
+    이는 제3자를 통해 이놈의APP가 정말 진또배기인지 체크하기 위해 진행하는 과정이다.
+ 3. [AppShield Was]에서 두 값을 확인하여 정말 자기가 발행한게 맞는지 체크한다.
+ 3.1. 발행한게 맞다. (XASSecondaryAuth.checkToken is OK)
+      Client에게 정상이라는 메시지를 보낸다.
+      Login등의 다음 프로세스를 진행한다.
 
+ 3.2. 내가 발행한게 아니야. (XASSecondaryAuth.checkToken is FAIL)
+      Client에게 비정상이라는 메시지를 보낸다.
+      그리고, 회사정책에 따라 다음을 진행한다. ( 앱을 죽이거나, 새로 받거나...)
+
+```
 
 <p>
+
 
 # 3. 문제
 
