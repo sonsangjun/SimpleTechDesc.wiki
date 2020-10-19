@@ -7,6 +7,33 @@
 |----|----|
 |개행(줄바꿈) 방식|https://technote.kr/300|
 
+
+## Plugin 적용
+> HttpPlugin같이 MorpheusPlugin을 상속받는 Class를 등록하려면 절차가 있다.<br>
+
+```xml
+
+0. 대상이 HttpPlugin.java 인경우 (MorhpeusPlugin을 상속받는)
+
+1. HttpPlugin.java 파일과 그놈과 연관된 모든 Java,jar를 Import한다.
+   해당파일과 엮인것도 있고,
+   ExtendWNInterface에 빠진 Method도 넣어야한다. (HttpPlugin.java가 호출하는)
+
+   jar는 프로젝트 속성에서 Java Build Path를 수정한다. (추가 뿐만 아니라 order export도 체크해야한다.)
+
+2. Manifest.xml 에 추가한다.
+   추가위치는 <plugin> ... </plugin> 사이다.
+
+   <plugin>
+     <path> com.aaa.bbb.ccc.plugin.HttpPlugin </path>
+   </plugin>   
+
+3. Build And install 한다.
+4. App의 Inspect를 통해 M.excute("함수명",{...}); // {...}는 파라메터
+   테스트 한다. 대부분 success, fail을 통해 콜백함수를 호출한다.
+```
+<p>
+
 <br/><br/>
 
 # 2. 내용
@@ -400,31 +427,6 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
 
 결론 : Unix(LE)로 개행(줄바꿈)하는 파일로 lic파일을 교체한다.
 
-
-## Plugin 적용
-> HttpPlugin같이 MorpheusPlugin을 상속받는 Class를 등록하려면 절차가 있다.<br>
-
-```xml
-
-0. 대상이 HttpPlugin.java 인경우 (MorhpeusPlugin을 상속받는)
-
-1. HttpPlugin.java 파일과 그놈과 연관된 모든 Java,jar를 Import한다.
-   해당파일과 엮인것도 있고,
-   ExtendWNInterface에 빠진 Method도 넣어야한다. (HttpPlugin.java가 호출하는)
-
-   jar는 프로젝트 속성에서 Java Build Path를 수정한다. (추가 뿐만 아니라 order export도 체크해야한다.)
-
-2. Manifest.xml 에 추가한다.
-   추가위치는 <plugin> ... </plugin> 사이다.
-
-   <plugin>
-     <path> com.aaa.bbb.ccc.plugin.HttpPlugin </path>
-   </plugin>   
-
-3. Build And install 한다.
-4. App의 Inspect를 통해 M.excute("함수명",{...}); // {...}는 파라메터
-   테스트 한다. 대부분 success, fail을 통해 콜백함수를 호출한다.
-```
 <p>
 
 ## 리소스를 업데이트 했음에도 이전 리소스내용이 나타나는경우.
@@ -450,3 +452,27 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
    4의 해답이 성공적인경우, APP생성시 assets폴더내에 intro.html과 모피어스JS파일만 탑재할 것.
 ```
 
+## 리소스업데이트 화면에서 멈추는 경우.
+### 1. intro.html의 M.net.res.update가 제대로 호출되는지 확인.
+>가끔, flag값등을 통해 업데이트를 막아놓은 경우가 있다.
+```xml
+// 예시.
+let updateFlag = false;
+
+if(updateFlag){
+ M.net.res.update(...);
+}
+
+```
+
+<p>
+### 2. AutoUpdateSql.xml 같은 쿼리실행 Exception이 발생했는지 확인.
+> 모피어스 서버가 죽었거나, 이중으로 떠 있는 경우 발생할 수 있는 에러이다.
+
+```xml
+// 안드로이드 Logcat에 SqlException이 떠 있는지 확인하고.
+// AutoUpdateSql.xml 같은 자동업데이트를 암시하는 Sql에러가 있는지도 체크한다.
+// (막상 닥쳐보면 무슨 말인지 알 수 있다.)
+
+// 모피어스가 에러가 떠버리면 혼자 Native에서 먹어버리고 끝나버리기 때문에, 로그캣을 잘 뒤져봐야한다.
+```
