@@ -142,7 +142,7 @@ public void onCreate(Bundle savedInstanceState) {
 
 <p>
 
-## 3rd Party 라이브러리 자원 위치.
+## 3rd Party 라이브러리 자원 위치
 
 ```xml
 안드로이드 폴더 구조를 보면, root하위에 'res'폴더가 있다.
