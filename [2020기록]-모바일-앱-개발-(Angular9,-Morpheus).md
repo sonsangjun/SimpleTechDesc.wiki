@@ -577,14 +577,29 @@ if(updateFlag){
 
      없으면, 아래와 같이 정의한다.
      <provider 
-      android.name=""
-      android.authorities="${applicationId}.provider.TestFileProvider"
-      android.exported="false"
-      android.grantUriPermissions="true"
+      android.name="implementation.TESTFileProvider" //==> 모피어스Pjg 패키지 구조상 implementation 하위에 정의된 Java파일 경로를 상대패키지 경로포함 넣으면 된다.
+      android.authorities="${applicationId}.provider.TestFileProvider" //==> build.gradle에 정의된 applicationId이다.
+      android.exported="false"                                         //==> 몰라 기본, false다 
+      android.grantUriPermissions="true"  // ==> Uri권한이다. 허용을 해야 getUriForFile호출이 가능하다.
         <meta-data
-             android:name=""
-             android:resource="" 
+             android:name="android.support.FILE_PROVIDER_PATH"          //==> 참고 : https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko
+             android:resource="@xml/filePaths"      //==> Path를 정의한 xml경로 (대부분 res의 xml폴더에 존재하는 파일명을 입력하면 된다.)(filePaths.xml)
         />
       </provider>
+
+4.2. TESTFileProvider.java
+     여기는 딱히 설명할 게 없다.
+
+     public class TESTFileProvider extends FileProvider {
+          public static final String AUTHORITIES = "";
+          public TESTFileProvider { 
+            // 생성자다
+          }
+     }
+
+5. 테스트를 진행한다.
+
+*더 자세한 내용은 구글링이나 아래 URL을 참고한다.
+URL : https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko
 
 ```
