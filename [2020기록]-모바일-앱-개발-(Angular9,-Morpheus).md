@@ -547,3 +547,44 @@ if(updateFlag){
 
 // 모피어스가 에러가 떠버리면 혼자 Native에서 먹어버리고 끝나버리기 때문에, 로그캣을 잘 뒤져봐야한다.
 ```
+
+<p>
+
+## APK업데이트 적용시 문제.
+### APP다운로드까지는 성공했으나, 설치가 되지 않음.
+>모피어스 위키에 있는 방식을 따라했으나, 문제가 해결되지 않는 경우에 진행하도록 한다.<br>
+
+```xml
+// M.plugin('ex-install') 호출까지만 진행되는 경우.
+
+1. 'ex-install'을 호출하는 부분을 찾는다. (큰 변경이 없으면, ExtendWNInterface.java 에 구현되어 있다.)
+2. 아마 try-catch로 묶여있지 않을 것이다. 이 경우, Exception이 발생해도 Native가 꿀꺽해버린다.
+   의심이 되는 해당부분을 try-catch로 묶고 프로세스를 다시 진행한다.
+
+3. 의심이 확신이 된다면, Logcat상에 Exception이 찍혀있을 것이다. 
+   Logcat에 java.lang.NullPointException : Attempt to invoke virtaul method 'android.content.res.XmlResourceParser android.content.pm.ProviderInfo.loadXmlMetaData...
+
+   로 시작되는 오류가 찍혀있으면 4를 진행한다.
+
+4. Asis를 참고해 진행한다면 그걸 참고하고, 아니어도 아래를 보면 된다.
+   현재 오류는 AndroidManifest.xml에 provider가 미등록 되어있고, provider에 해당하는 Java Class 파일이 없어서 생기는 문제다.
+   해당 줄을 살펴보면 FileProvider.getUriForFile에서 Exception이 발생했을 것이다.
+
+   그 위에 String타입으로 정의된 provider명을 확인한다.
+
+4.1. AndroidManifest.xml
+     정의된 provider가 있는지 체크한다. (없겠지만)
+
+     없으면, 아래와 같이 정의한다.
+     <provider 
+      android.name=""
+      android.authorities="${applicationId}.provider.TestFileProvider"
+      android.exported="false"
+      android.grantUriPermissions="true"
+        <meta-data
+             android:name=""
+             android:resource="" 
+        />
+      </provider>
+
+```
