@@ -79,19 +79,19 @@
 
 android.applicationVariants.all{ variant -> 
     if(variant.getName().toLowerCase(Locale.getDefault()).endsWith("release")){
-        println("release start allotori start");
+        println("release start allatori start");
         runAllatori(variant) // 난독화==> 여기에 예외처리 되어있지 않으면 난독화 처리가 되버린다.
 
     }else{
-        println("debug start allotori start");
+        println("debug start allatori start");
 
     }
 }
 
-// Debug로 build시 'debug start allotori start'
-// Release로 build시 'release start allotori start'
+// Debug로 build시 'debug start allatori start'
+// Release로 build시 'release start allatori start'
 
-// allotori가 Demo일 경우
+// allatori가 Demo일 경우
 // DEMO VERSION!, NOT FOR COMMERCIAL USE! 라고 뜰 것이다. 
 // 제품은 Xecure계열이다.
 
