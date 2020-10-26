@@ -91,6 +91,10 @@ android.applicationVariants.all{ variant ->
 // Debug로 build시 'debug start allotori start'
 // Release로 build시 'release start allotori start'
 
+// allotori가 Demo일 경우
+// DEMO VERSION!, NOT FOR COMMERCIAL USE! 라고 뜰 것이다. 
+// 제품은 Xecure계열이다.
+
 ```
 
 
