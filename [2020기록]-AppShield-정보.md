@@ -99,12 +99,15 @@ android.applicationVariants.all{ variant ->
 <br>
 >난독화 예외처리방법은 allatori.xml파일을 찾는다.<br>
 >(단, allatori.xml은 build.gradle의 난독화 부분에 정의된 파일이다.)<br>
+>참고 : http://www.allatori.com/doc.html#keep-names-access <br>
 
 ```xml
 <config>
  <keep-names>
   ...
-  <class template="class com.hi.smart.BaseActivity"/>
+  <class template="class com.hi.smart.BaseActivity">
+    <field access="private+"/><method templete="private+ *(**)"/>
+  </class>
   ...
  </keep-names>
 </config>
@@ -113,8 +116,13 @@ android.applicationVariants.all{ variant ->
 // 2. 난독화를 제외하기엔 너무 크고 중요한 class라면 class를 난독화제외 부분만 쪼개서 위에처럼 정의하면 된다.
 // 3. 혹은, 대상 클래스가 난독화예외처리가 안되면 2와 같은 방법을 사용한다.
 
+// 정의의 자세한 내용은 위의 사이트 링크를 참고한다.
+// 간단히 말하면 private는 private만, private+는 private과 wired access(그놈을 접근하는 넘들)까지
+//              난독화 대상에서 제외함을 의미한다.
+
 // release로 Build시 allatori DEMO라 뜨는데, 이건
 // 라이센스 적용이 필요한 부분인지 체크가 필요하다.
+
 ```
 
 <p>
