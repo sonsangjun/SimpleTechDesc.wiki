@@ -97,6 +97,7 @@ android.applicationVariants.all{ variant ->
 
 ```
 <br>
+
 >난독화 예외처리방법은 allatori.xml파일을 찾는다.<br>
 >(단, allatori.xml은 build.gradle의 난독화 부분에 정의된 파일이다.)<br>
 >참고 : http://www.allatori.com/doc.html#keep-names-access <br>
