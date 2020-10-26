@@ -93,7 +93,7 @@ android.applicationVariants.all{ variant ->
 
 // allatori가 Demo일 경우
 // DEMO VERSION!, NOT FOR COMMERCIAL USE! 라고 뜰 것이다. 
-// 제품은 Xecure계열이다.
+// allatori는 해외 솔루션이다.
 
 ```
 
