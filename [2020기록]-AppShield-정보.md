@@ -96,6 +96,24 @@ android.applicationVariants.all{ variant ->
 // allatori는 해외 솔루션이다.
 
 ```
+<br>
+>난독화 예외처리방법은 allatori.xml파일을 찾는다.<br>
+>(단, allatori.xml은 build.gradle의 난독화 부분에 정의된 파일이다.)<br>
+```xml
+<config>
+ <keep-names>
+  ...
+  <class template="class com.hi.smart.BaseActivity"/>
+  ...
+ </keep-names>
+</config>
 
+// 1. 중간에 class template처럼 정의하면 해당 Class는 난독화 제외된다.
+// 2. 난독화를 제외하기엔 너무 크고 중요한 class라면 class를 난독화제외 부분만 쪼개서 위에처럼 정의하면 된다.
+// 3. 혹은, 대상 클래스가 난독화예외처리가 안되면 2와 같은 방법을 사용한다.
+
+// release로 Build시 allatori DEMO라 뜨는데, 이건
+// 라이센스 적용이 필요한 부분인지 체크가 필요하다.
+```
 
 <p>
