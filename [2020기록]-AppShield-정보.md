@@ -69,5 +69,29 @@
 
 
 # 3. 문제
+## ALLATORIxDEMO 문제
+>보안키패드 등 JavascriptInterface 사용 Class의 메소드 접근이 불가능하고,<br>
+>ALLATORIxDEMO 이 함수만 존재하는 경우가 있다.<br>
+><br>
+
+```xml
+// 내용을 확인해 보니.
+
+android.applicationVariants.all{ variant -> 
+    if(variant.getName().toLowerCase(Locale.getDefault()).endsWith("release")){
+        println("release start allotori start");
+        runAllatori(variant) // 난독화==> 여기에 예외처리 되어있지 않으면 난독화 처리가 되버린다.
+
+    }else{
+        println("debug start allotori start");
+
+    }
+}
+
+// Debug로 build시 'debug start allotori start'
+// Release로 build시 'release start allotori start'
+
+```
+
 
 <p>
