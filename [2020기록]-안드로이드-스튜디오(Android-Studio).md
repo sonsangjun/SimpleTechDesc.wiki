@@ -205,7 +205,7 @@ public void onCreate(Bundle savedInstanceState) {
 <p>
 
 ### 3.앱의 자동업데이트 적용시 발생하는 문제라면.
->참고1 : <br>
+>참고1 : https://juyoung-1008.tistory.com/53 <br>
 >참고2 : https://stackoverflow.com/questions/34023452/flag-activity-new-task-and-flag-activity-clear-task-acts-weird <br>
 
 ```xml
