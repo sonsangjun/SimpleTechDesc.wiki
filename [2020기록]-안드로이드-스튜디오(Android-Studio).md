@@ -183,7 +183,7 @@ public void onCreate(Bundle savedInstanceState) {
 <p>
 
 # 문제
-## 앱이 설치되지 않았습니다.
+## 앱이 설치되지 않았습니다. (패키지 파싱 에러)
 ### 1. 대중적인 옵션
 > 대부분은 안드로이드8 이상부터 구글의 보안정책변경으로 인해 발생하는 문제로 정의하고 있다.<br>
 > 아래 URL 참고<br>
@@ -204,6 +204,35 @@ public void onCreate(Bundle savedInstanceState) {
 ```
 <p>
 
+### 3.앱의 자동업데이트 적용시 발생하는 문제라면.
+>참고1 : <br>
+>참고2 : https://stackoverflow.com/questions/34023452/flag-activity-new-task-and-flag-activity-clear-task-acts-weird <br>
+
+```xml
+// APP를 다운로드 하는 부분까지는 정상동작한다.
+// 하지만, 받은 그 앱을 실행하려는 순간 파싱에러가 발생한다.
+// 그 경우 위의 '참고'링크를 보면 된다.
+
+final Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);   //<== '요 부분'이 핵심으로 보인다.
+
+// '요 부분'의 값에 따라 에러가 발생할 수도 있다.
+// 일단, 내가 겪은 오류로는 '패키지를 파싱하는 중 문제가 발생했습니다.' 였다.
+// FLAG_ACTIVITY_CLEAR_TOP이 아닌
+// FLAG_ACTIVITY_NEW_TASK를 지정하더니 발생했다고 한다.
+
+// 나 역시, 겪은 문제는 맞지만.
+// 모든 폰에서 일어나는게 아니라. 일부 스마트폰에서 간헐적으로 위의 오류가 발생했다.
+// Note8, S9, A8,... 등등의 테스트를 진행했지만, 패키지 파싱에러가 난 건.
+
+// LG X6 2019년 버젼이었다. 정말 최신인데, LG 이러기냐. (OS가 32Bit던데 이거 때문이지 않을까란 의심도 들었다.)
+
+// 20.10.27. 아직 수정은 하지 않은 상태이다. 될지 안될지는 모르겠지만,
+//           테스트 해보고, 이 글이 업데이트 되지 않는다면 잘 되는거라 봐도 되겠다.
+
+```
+
+<p>
 
 ## Could not find method android() for arguments
 > build.gradle 설정확인필요 <br>
