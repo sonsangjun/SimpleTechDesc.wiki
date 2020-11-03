@@ -2,6 +2,15 @@
 >tomcat9, springFramework, linux(3.10.0-1062.4.1.el7.x86_64)  
 >android Studio, gradle-6.0.1
 
+<p>
+
+# 정보
+
+|명칭|설명|
+|----|----|
+|Android BuildGradle시 유용한 정보 | https://simsi6.tistory.com/39 |
+
+
 # 내부망으로 안드로이드 스튜디오 환경을 그대로 옮기기.
 > 망이 단절되어 있는 경우. 그런데, 정말 개발은 해야하는 경우  
 > 옮겨야 할 폴더를 정리해놓았다.
