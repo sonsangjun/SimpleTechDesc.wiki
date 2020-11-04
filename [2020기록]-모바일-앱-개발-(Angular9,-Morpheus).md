@@ -650,4 +650,6 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 
 ```xml
 // 라이센스 파일을 체크하는 SO파일은 libMcore.so 이다.
+// 제공해야하는 CPU 버젼에 맞게 모두 넣어야 한다. (32/64Bit용 so파일이 각각 존재한다.)
+// 자세한 건, 솔루션 업체에게 문의할 것.
 ```
