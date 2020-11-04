@@ -189,7 +189,14 @@ android {
                 res.srcDirs = ['res', 'resShield']
         }
 
-        // 주의할 점은, stg대신 productFlavors.stg로 입력할 경우. 오동작하는 경우가 가끔 있다.
+        // 주의할 점은, gradle-6.4에서 productFlavors를 모두 생략시 SourceSets에 지정한 폴더가 아닌, 첫번째로 잡히는 폴더의 리소스를 apk에 말아버린다.
+        // 해당Gradle버전 사용 시, 확인한 오류사항이며.
+        // 
+        //  sourceSets에서는 stg만,
+        //  buildType에서는 productFlavors.stg 같이 FullName을 입력해야 Build Fail 및 오동작을 하지 않는다.
+        //  (오류내용이 No signature of method : build_8lw8dfg4654435mgby0stj.android() is applicable for argument types : (build_81... )
+        //  라서 잘 모르겠다.
+
         debug {
             stg {
                 assets.srcDirs = ['assets/debug/stg']
