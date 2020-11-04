@@ -215,16 +215,7 @@ android {
 
  }
 
-buildTypes {
-  release { 
-   debuggable false
-  }
-
-  debug {
-   debuggable true
-  }
-}
-
+```
 
 
 <p>
