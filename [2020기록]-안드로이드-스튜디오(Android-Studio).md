@@ -160,63 +160,117 @@ public void onCreate(Bundle savedInstanceState) {
 //File : build.gradle
 
 android {
- ...
-
- // 위치는 자유롭지만, 잘 보이는데 Flavors를 정의하는 게 좋을 듯 하다.
- productFlavors {
-  stg { 
-   applicationId "com.app.example.stg"
-   versionName "1.0.0"
-  }
-
-  real {
-   applicationId "com.app.example.product"
-   versionName "1.0.0"
-  }
-
-  ...
-
-  // soruceSets에서 buildtype 및 flavor에 따른 빌드환경 정의
-  sourceSets {
-   main { 
-    manifest.srcFile 'AndroidManifest.xml'
-    java.srcDirs = ['src']
- 
     ...
- 
-    res.srcDirs = ['res','resShield']
-   }
 
-   // 주의할 점은, stg대신 productFlavors.stg로 입력할 경우. 오동작하는 경우가 가끔 있다.
-   debug {
-    stg { assets.srcDirs = ['assets/debug/stg'] }
-    real { assets.srcDirs = ['assets/debug/real'] }
-   }
+    // 위치는 자유롭지만, 잘 보이는데 Flavors를 정의하는 게 좋을 듯 하다.
+    productFlavors {
+        stg {
+            applicationId "com.app.example.stg"
+            versionName "1.0.0"
+        }
 
-   release {
-    stg { assets.srcDirs = ['assets/release/stg'] }
-    real { assets.srcDirs = ['assets/release/real'] }
-   }
-  }
+        real {
+            applicationId "com.app.example.product"
+            versionName "1.0.0"
+        }
+    }
 
-  // buildType에서 buildType 및 flavors에 따른 빌드환경 정의
-  buildTypes { 
-   debug { 
-    stg { debuggable true ... }
-    real { debuggable true ... }
-   }
+    ...
 
-   release {
-    stg { debuggable true ... }
-    real { debuggable false ... }
-   }
+    // soruceSets에서 buildtype 및 flavor에 따른 빌드환경 정의
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
 
-   ...
+                ...
 
- }
+                res.srcDirs = ['res', 'resShield']
+        }
+
+        // 주의할 점은, stg대신 productFlavors.stg로 입력할 경우. 오동작하는 경우가 가끔 있다.
+        debug {
+            stg {
+                assets.srcDirs = ['assets/debug/stg']
+            }
+            real {
+                assets.srcDirs = ['assets/debug/real']
+            }
+        }
+
+        release {
+            stg {
+                assets.srcDirs = ['assets/release/stg']
+            }
+            real {
+                assets.srcDirs = ['assets/release/real']
+            }
+        }
+    }
+
+    // buildType에서 buildType 및 flavors에 따른 빌드환경 정의
+    buildTypes {
+        debug {
+            stg {
+                debuggable true...
+            }
+            real {
+                debuggable true...
+            }
+        }
+
+        release {
+            stg {
+                debuggable true...
+            }
+            real {
+                debuggable false...
+            }
+        }
+
+        ...
+
+    }
+}
 
 ```
 
+## Gradle빌드시 defaultConfig설정 (feat.applicationId)
+>기본 설정값을 세팅하는 옵션이 존재한다. <br>
+>여기서는 이걸로 Flavor과 연동하여 세팅하는 방법을 기술한다. <br>
+
+```xml
+// build.gradle
+
+android {
+  ...
+  defaultConfig {
+    minSdkVersion 14
+    targetSdkVersion 28
+    applicationId "com.app.example"
+  }
+  
+  ...
+  
+  productFlavors {
+    stg {
+      applicationIdSuffix ".stg"
+      versionName "1.0.0"
+    }
+    real {
+      applicationIdSuffix ".real"
+      versionName "1.1.0"
+    }
+  }
+  
+  ...
+  
+}
+
+// Flavors stg로 빌드시, appId는 "com.app.example.stg"
+// Flavors real로 빌드시, appId는 "com.app.example.real"
+
+```
 
 <p>
 
