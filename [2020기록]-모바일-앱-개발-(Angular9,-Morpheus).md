@@ -603,3 +603,45 @@ if(updateFlag){
 URL : https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko
 
 ```
+
+## 라이센스가 원본과 다름니다.
+> 말 그대로 APP가 예측하는 라이센스 Byte 해시값이 lic파일의 해시값과 일치하지 않아 생기는 문제이다.<br>
+> 자세한 건, 아래 참고.<br>
+<p>
+
+```xml
+// 라이센스 검사위치 (commonLibHandler.class)
+
+// 1328L
+// this.g_strLMD5의 값은 TEIDRU5TRO.class에서 가져온다.
+// fileBytes는 mcore.mobile.lic의 바이트Arr다.
+if(!this.g_strLMD5.toUpperCase().equals(MD5Util.getMD5Hash(fileBytes).toUpperCase())) {
+   this.showAlertDialog(activity); // '라이센스 원본과 다름니다.' 메시지를 출력하는 함수
+   return false;
+}
+
+// 1342L
+// mpcn과 mppn을 이용하여 체크하는 부분. 이 부분에서 오류발생시. 
+// 위와 같은 '원본아님' 에러가 발생한다.
+this.g_strCN = (String) params.getParam("mpcn");
+if (this.g_strCN != null && !this.g_strCN.isEmpty()) {
+    this.g_strPN = (String) params.getParam("mppn");
+    this.g_namespaceMask = (String) params.getParam("namespace_mask");
+    this.g_strSHS = TElDRU5TRQ.Z2V0CWhz();
+    if (!CommonLibUtil.checkNamespaceMask(this.g_strCN, this.g_namespaceMask, activity.getPackageName()) || !ComonLibUtil.checkMpcn(this.g_strCN, this.g_namespaceMask, this.g_strSHS)) {
+        this.showAlertDialog(activity);
+        return false;
+    }
+}
+
+
+// TElDRU5TRQ.class
+
+// 9L
+// 라이센스 파일 이름인데 (this.g_strLMD5 의 값을 TElDRU5TRQ의 Z2V0TWQ1() -> bWQ1() 에서 값을 가져오는데,
+// bWQ1이 Native Function이다. 즉, JNI형태이며, 이는 so파일에서 라이센스 원본 MD5Hash값을 가져옴을 의미한다.
+// 라이센스 제공시, 같이 주는 so파일이 보였을 것이다.
+// 이 파일도 Build.gradle 스크립트에 포함되도록 작성이 필요하다. (개발용 / 운영용 so가 각각있으므로 잘 바꿔치기 해야한다.)
+
+private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheus", "AbleMobile"};
+```
