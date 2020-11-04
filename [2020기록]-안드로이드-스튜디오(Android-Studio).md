@@ -9,6 +9,7 @@
 |명칭|설명|
 |----|----|
 |Android BuildGradle시 유용한 정보 | https://simsi6.tistory.com/39 |
+|Android BuildGradle시 유용한 정보(Flavors) |https://zerobrain.tistory.com/43|
 
 
 ## 내부망으로 안드로이드 스튜디오 환경을 그대로 옮기기.
