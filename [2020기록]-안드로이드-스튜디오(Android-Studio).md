@@ -107,10 +107,11 @@ Only 자바코드라면 상관없지만, 네이티브(so, dll)같은 파일은 �
 
 <p>
 
-## Gradle빌드시 release, debug 설정
+## Gradle빌드시 release, debug / Flavor 설정
 > APK생성시, 옵션을 줘서 배포용, 디버그용을 분리할 수 있다.<br>
 > 아래 참고.<br>
 
+### debug/release 설정
 ```xml
 //File : build.gradle
 
@@ -149,6 +150,82 @@ public void onCreate(Bundle savedInstanceState) {
 }
 
 ```
+
+### Flavor 설정
+> 프로젝트 내에서는 개발(Dev) / 테스트(Stg) / 운영(Real) 세가지로 나누어 빌드할 필요가 있다.<br>
+> 더 규모가 큰(다국적) APP의 경우에는 국가별로 빌드를 나누어 하는 것 같다. (kor / usa / jp / ru / eu ...) <br>
+> 아래 경우는 Stg/Real로 나누어 빌드한 경우이다. <br>
+
+```xml
+//File : build.gradle
+
+android {
+ ...
+
+ // 위치는 자유롭지만, 잘 보이는데 Flavors를 정의하는 게 좋을 듯 하다.
+ productFlavors {
+  stg { 
+   applicationId "com.app.example.stg"
+   versionName "1.0.0"
+  }
+
+  real {
+   applicationId "com.app.example.product"
+   versionName "1.0.0"
+  }
+
+  ...
+
+  // soruceSets에서 buildtype 및 flavor에 따른 빌드환경 정의
+  sourceSets {
+   main { 
+    manifest.srcFile 'AndroidManifest.xml'
+    java.srcDirs = ['src']
+ 
+    ...
+ 
+    res.srcDirs = ['res','resShield']
+   }
+
+   // 주의할 점은, stg대신 productFlavors.stg로 입력할 경우. 오동작하는 경우가 가끔 있다.
+   debug {
+    stg { assets.srcDirs = ['assets/debug/stg'] }
+    real { assets.srcDirs = ['assets/debug/real'] }
+   }
+
+   release {
+    stg { assets.srcDirs = ['assets/release/stg'] }
+    real { assets.srcDirs = ['assets/release/real'] }
+   }
+  }
+
+  // buildType에서 buildType 및 flavors에 따른 빌드환경 정의
+  buildTypes { 
+   debug { 
+    stg { debuggable true ... }
+    real { debuggable true ... }
+   }
+
+   release {
+    stg { debuggable true ... }
+    real { debuggable false ... }
+   }
+
+   ...
+
+ }
+
+buildTypes {
+  release { 
+   debuggable false
+  }
+
+  debug {
+   debuggable true
+  }
+}
+
+
 
 <p>
 
