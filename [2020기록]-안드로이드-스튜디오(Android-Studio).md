@@ -116,16 +116,17 @@ Only 자바코드라면 상관없지만, 네이티브(so, dll)같은 파일은 �
 //File : build.gradle
 
 android {
- ...
+    ...
 
-buildTypes {
-  release { 
-   debuggable false
-  }
+    buildTypes {
+        release {
+            debuggable false
+        }
 
-  debug {
-   debuggable true
-  }
+        debug {
+            debuggable true
+        }
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -290,23 +291,23 @@ android {
 
 1. res는 'resVaccine'로 따로 명칭을 두어 안드로이드 프로젝트 root하위에 둔다.
 2. 이 리소스를 build.gradle에 등록해둔다.
-   android { 
-      compileSdkVersion 28
+   android {
+       compileSdkVersion 28
 
-      ...
+       ...
 
-      sourceSets {
-         main {
-           manifest.srcFile 'AndroidManifest.xml'
-           java.scrDirs = ['src']
+       sourceSets {
+           main {
+               manifest.srcFile 'AndroidManifest.xml'
+               java.scrDirs = ['src']
 
-           ...
+                   ...
 
-           res.srcDirs = ['res', 'resVaccine']   // <== 이 부분이다. 자원이 하나라면 'res'만 쓰면 되고, 
-                                                 // 점점 늘어나면 ','로 구분하여 폴더명을 넣어주면 된다.
-         } // main
-        }  // sourceSets
-       }   // android
+                   res.srcDirs = ['res', 'resVaccine'] // <== 이 부분이다. 자원이 하나라면 'res'만 쓰면 되고, 
+               // 점점 늘어나면 ','로 구분하여 폴더명을 넣어주면 된다.
+           } // main
+       } // sourceSets
+   } // android
 
 // 자세한 건, build.gradle에 대해 구글링을 하면 된다.
 ```
