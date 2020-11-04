@@ -645,3 +645,9 @@ if (this.g_strCN != null && !this.g_strCN.isEmpty()) {
 
 private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheus", "AbleMobile"};
 ```
+
+<p>
+
+```xml
+// 라이센스 파일을 체크하는 SO파일은 libMcore.so 이다.
+```
