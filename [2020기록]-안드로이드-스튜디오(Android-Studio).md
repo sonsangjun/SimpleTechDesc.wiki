@@ -239,32 +239,31 @@ android {
 >기본 설정값을 세팅하는 옵션이 존재한다. <br>
 >여기서는 이걸로 Flavor과 연동하여 세팅하는 방법을 기술한다. <br>
 
-```xml
-// build.gradle
+```xml// build.gradle
 
 android {
-  ...
-  defaultConfig {
-    minSdkVersion 14
-    targetSdkVersion 28
-    applicationId "com.app.example"
-  }
-  
-  ...
-  
-  productFlavors {
-    stg {
-      applicationIdSuffix ".stg"
-      versionName "1.0.0"
+    ...
+    defaultConfig {
+        minSdkVersion 14
+        targetSdkVersion 28
+        applicationId "com.app.example"
     }
-    real {
-      applicationIdSuffix ".real"
-      versionName "1.1.0"
+
+    ...
+
+    productFlavors {
+        stg {
+            applicationIdSuffix ".stg"
+            versionName "1.0.0"
+        }
+        real {
+            applicationIdSuffix ".real"
+            versionName "1.1.0"
+        }
     }
-  }
-  
-  ...
-  
+
+    ...
+
 }
 
 // Flavors stg로 빌드시, appId는 "com.app.example.stg"
