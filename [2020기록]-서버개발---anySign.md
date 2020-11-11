@@ -1,5 +1,5 @@
 # 환경
->tomcat9, springFramework, linux(3.10.0-1062.4.1.el7.x86_64)
+>tomcat9, springFramework, linux(3.10.0-1062.4.1.el7.x86_64), AndroidOS, iOS
 
 # 애니사인(공인인증서 전자서명 동작) 동작원리 간단 설명
 
@@ -131,5 +131,14 @@
 
  
 <p>
- 
+
+## iOS의 사파리를 통한 APP호출 에러. (진행중)
+> 내용 : 주소가 유효하지 않기 때문에 safari가 해당 페이지를 열 수 없습니다. <br>
+> 테스트 기종은 iPhone6(11.1), iPhone8 
+> <br>
+> 참고 : https://developers.naver.com/docs/utils/mobileapp/ <br> 
+>        └참고내용을 적용했지만, 동일한 문제가 발생한다.
+
+
+
 ## 추가중... 
