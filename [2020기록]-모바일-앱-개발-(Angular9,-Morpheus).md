@@ -6,6 +6,9 @@
 |명칭|설명|
 |----|----|
 |개행(줄바꿈) 방식|https://technote.kr/300|
+| npm 내용 | package.json이 존재시, npm install 로 node_module을 받을 수 있음.<br>그 전에 node.js가 설치되어 있어야 함. |
+| openssl | 참고 : https://blusky10.tistory.com/352 <br>https로 접속이 필요한 경우, 인증서가 필요. 인증서 사이트에 등록이 아닌, 그냥 임의로 테스트 진행시. 인증서 생성필요<br>(CRT생성)openssl req -new -x509 -newkey rsa:2048 -sha256 -nodes -keyout localhost.key -days 3560 -out localhost.crt -config certificate.cnf|
+
 
 
 ## Plugin 적용
