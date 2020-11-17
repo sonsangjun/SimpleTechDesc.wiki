@@ -281,6 +281,21 @@ android {
 
 <p>
 
+## gradle 명령어 공유.
+> 아래 자주 쓰일 것 같은 gradle 명령어를 공유한다. <br>
+> 참고 : http://abh0518.net/tok/?p=491  <br>
+
+```xml
+// 기본적으로 build시, Flavor와 BuildType을 구분하여 진행한다.
+
+gradlew assembleproductDebug // ==> flavor : product , buildType : debug로 build하라는 의미.
+gradlew assemblestagingDebug -x test // ==> flavor : staging, buildType : debug로 build 하고,
+                                     //              test코드는 검사하지 말고 build하라는 의미.
+// 자세한 건, 링크를 참고
+```
+
+<p>
+
 ## 3rd Party 라이브러리 자원 위치
 
 ```xml
