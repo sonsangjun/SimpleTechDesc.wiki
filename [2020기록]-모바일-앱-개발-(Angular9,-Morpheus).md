@@ -661,6 +661,7 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 
 ## 안드로이드 APP 비정상종료 캐치
 > 참고 : https://m.blog.naver.com/yuyyulee/221771533695 <br>
+> 참고 : https://hooops.tistory.com/entry/%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-UncaughtExceptionHandler%EB%B9%84%EC%A0%95%EC%83%81-%EC%A2%85%EB%A3%8C-%EB%A1%9C%EA%B7%B8%EC%B2%98%EB%A6%AC%ED%95%98%EA%B8%B0 <br>
 > <br>
 > 비정상종료는 onDestroy로 잡히지 않는다. 따로 잡는 방법이 필요하다.<br>
 > 위 사이트에서는 ExceptionHandler Class를 Activity의 inner클래스로 정의하였다. <br>
