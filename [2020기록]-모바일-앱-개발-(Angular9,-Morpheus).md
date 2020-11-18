@@ -665,3 +665,5 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 > <br>
 > 비정상종료는 onDestroy로 잡히지 않는다. 따로 잡는 방법이 필요하다.<br>
 > 위 사이트에서는 ExceptionHandler Class를 Activity의 inner클래스로 정의하였다. <br>
+> uncaught로도 잡히지않으면 강제종료시켜버리자.<br>
+> 참고 : https://calvinjmkim.tistory.com/21 <br>
