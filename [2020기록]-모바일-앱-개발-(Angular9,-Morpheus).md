@@ -667,3 +667,7 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 > 위 사이트에서는 ExceptionHandler Class를 Activity의 inner클래스로 정의하였다. <br>
 > uncaught로도 잡히지않으면 강제종료시켜버리자.<br>
 > 참고 : https://calvinjmkim.tistory.com/21 <br>
+> <br>
+> 특히, 이 문제를 일으키는 것은, MDM 같이 백그라운드로 동작하는 프로세스이다.<br>
+> 해당 프로세스가 앱 종료후 끝나지 않아, 다시 앱 기동시 MDM Network Port를 물고 있어 무한기다림을 선사하는 경우가 있다.<br>
+> (앱이 더이상 진행이 불가능한 상황이 생긴다는 의미.) <br>
