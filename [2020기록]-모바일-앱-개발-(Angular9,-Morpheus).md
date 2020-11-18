@@ -656,3 +656,11 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 // 제공해야하는 CPU 버젼에 맞게 모두 넣어야 한다. (32/64Bit용 so파일이 각각 존재한다.)
 // 자세한 건, 솔루션 업체에게 문의할 것.
 ```
+
+<p>
+
+## 안드로이드 APP 비정상종료 캐치
+> 참고 : https://m.blog.naver.com/yuyyulee/221771533695 <br>
+> <br>
+> 비정상종료는 onDestroy로 잡히지 않는다. 따로 잡는 방법이 필요하다.<br>
+> 위 사이트에서는 ExceptionHandler Class를 Activity의 inner클래스로 정의하였다. <br>
