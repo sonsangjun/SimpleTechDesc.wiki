@@ -90,13 +90,28 @@ gradle sync를 진행한다.
 <p>
 
 ## 안드로이드 앱이 32/64bit 확인 및...
->참고 : https://codechacha.com/ko/support-64-bit-app-in-android/
+>참고 : https://codechacha.com/ko/support-64-bit-app-in-android/ <br>
+><br>
+>참고 : https://developer.android.com/ndk/guides/abis?hl=ko <br>
+>참고 : http://www.masterqna.com/android/654/armeabi%EC%99%80-armeabi-v7a%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%A5%BC-%EC%95%8C%EB%A0%A4%EC%A3%BC%EC%84%B8%EC%9A%94-%E3%85%A0%E3%85%A0 <br>
+> └ armeabi 와 armeabi-v7a 차이점 <br>
 
 ```xml
 
 플랫폼	32비트 라이브러리 폴더 이름	64비트 라이브러리 폴더 이름
 ARM	armeabi-v7a	                arm64-v8a
 x86	x86	                        x86_64
+
+// armeabi, armeabi-v7a 차이점
+// ABI : Application binary interface 
+//       프로세서와 OS간을 주로 연결해주는 낮은 레벨 인터페이스
+//       ARM기반 cpu와 x86기반 cpu 사이를 abi로 중재.
+//       이는 Opcode(기계어)가 서로 다르기 때문
+//
+//       그래서, armeabi-v7a와 armeabi는 단지 버젼 차이뿐.
+//       ABI로서 동작하는 기능은 둘 다 동일함.
+//       (차이가 있다면, v7a에서 neon 명령어셋 추가등으로 인해 멀티미디어 성능이 향상됨.)
+//       (자세한 내용은 위 링크 참고)
 
 ```
 
