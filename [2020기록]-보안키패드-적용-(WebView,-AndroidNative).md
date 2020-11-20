@@ -47,8 +47,25 @@
 > 제공된 가이드에 나와있지 않아, 여기에 기술한다. <br>
 
 ```xml
+// 소스를 확인하지 못했지만, 신한카드가 가장 가깝게 구현되어있다. (로그상으로는 INCA제품임)
+// IxKeypadManageHelper의 setSecureKeypadEventListener 설정시.
+// IxKeypadManageHelper.setSecureKeypadEventListener 를 새로 생성한다. 
+// 그리고, 안에 함수가 추상함수라서 모두 구현이 필요한데,
+// 그 중에.
+//
+// public void onInputChanged 함수를 Override해야한다.
+//
 
-(기술예정)
+// 오버라이드
+public void onInputChanged(EditText arg0, int arg1) {
+    // 입력길이가 바뀔때마다, 웹뷰상에 보여주도록 Overriding (20.09.28)
+    Log.d(DEBUG_TAG, "arg0 : "+arg0+", arg1 : "+arg1);
+    IxResultItem[] resultItem = keypadMngHelper.getInputResults();
+    setKeycryptResult(resultItem);
+
+}
+
+
 
 ```
 
