@@ -59,10 +59,10 @@
 // 오버라이드
 @Override
 public void onInputChanged(EditText arg0, int arg1) {
-	// 입력길이가 바뀔때마다, 웹뷰상에 보여주도록 Overriding (20.09.28)
-	Log.d(DEBUG_TAG,"arg0 : "+arg0+", arg1 : "+arg1);
-	IxResultItem[] resultItem = keypadMngHelper.getInputResults();
-	setKeycryptResult(resultItem);
+    // 입력길이가 바뀔때마다, 웹뷰상에 보여주도록 Overriding (20.09.28)
+    Log.d(DEBUG_TAG,"arg0 : "+arg0+", arg1 : "+arg1);
+    IxResultItem[] resultItem = keypadMngHelper.getInputResults();
+    setKeycryptResult(resultItem);
 }
 
 /**
@@ -71,26 +71,26 @@ public void onInputChanged(EditText arg0, int arg1) {
  * view.loadUrl때문에 keycryptm.js import가 꼭 필요하다. (하필이면 전역메소드를 호출함)
  */
 private static void setKeycryptResult(IxResultItem[] resultItem) {
-	// 웹뷰 객체
-	WebView view = null;
-	try{
-		view = (WebView)callMethod("getCurrentMPWebView");
-	}catch(Exception e){
-		Log.e(DEBUG_TAG,"setKeycryptResult, getCurrentMPWebView call fail");
-		return;
-	}
+    // 웹뷰 객체
+    WebView view = null;
+    try{
+        view = (WebView)callMethod("getCurrentMPWebView");
+    }catch(Exception e){
+        Log.e(DEBUG_TAG,"setKeycryptResult, getCurrentMPWebView call fail");
+        return;
+    }
 
-	if ( null != resultItem && null != resultItem[0] ) {
-		IxResultItem inputResult = resultItem[0];
+    if ( null != resultItem && null != resultItem[0] ) {
+        IxResultItem inputResult = resultItem[0];
 
-		// 입력창에 넣을 더미 문자 생성
-		StringBuilder dummy = new StringBuilder();
-		for (int i = 0; i < inputResult.getEncDataLen(); i++) {
-			dummy.append("*");
-		}
+        // 입력창에 넣을 더미 문자 생성
+        StringBuilder dummy = new StringBuilder();
+        for (int i = 0; i < inputResult.getEncDataLen(); i++) {
+            dummy.append("*");
+        }
 
-		view.loadUrl("javascript:setKeycryptResult('" + inputConfig.getLabel() + "','" + inputConfig.getUid() + "','" + inputResult.getEncData() + "','" + inputResult.getKey() + "','" + dummy.toString() + "')");
-	}
+        view.loadUrl("javascript:setKeycryptResult('" + inputConfig.getLabel() + "','" + inputConfig.getUid() + "','" + inputResult.getEncData() + "','" + inputResult.getKey() + "','" + dummy.toString() + "')");
+    }
 }
 
 
