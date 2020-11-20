@@ -46,7 +46,7 @@
 
 > 제공된 가이드에 나와있지 않아, 여기에 기술한다. <br>
 
-```xml
+```java
 // 소스를 확인하지 못했지만, 신한카드가 가장 가깝게 구현되어있다. (로그상으로는 INCA제품임)
 // IxKeypadManageHelper의 setSecureKeypadEventListener 설정시.
 // IxKeypadManageHelper.setSecureKeypadEventListener 를 새로 생성한다. 
