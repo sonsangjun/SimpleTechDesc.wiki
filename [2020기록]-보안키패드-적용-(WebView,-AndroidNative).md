@@ -13,6 +13,7 @@
 |IDE |AndroidStudio 4.0.1 |
 |MinVer |14 |
 |MaxVer |28|
+|제공|INCA nProtect|
 
 
 
