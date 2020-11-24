@@ -529,7 +529,7 @@ project checkout받을때, 텍스트 파일 내부 개행방식까지 바꿔 버
 ### 1. intro.html의 M.net.res.update가 제대로 호출되는지 확인.
 >가끔, flag값등을 통해 업데이트를 막아놓은 경우가 있다.
 ```xml
-// 예시.
+// 예시. ==> 해당값이 아래처럼 false로 되어있으면 업데이트가 막힌다.
 let updateFlag = false;
 
 if(updateFlag){
