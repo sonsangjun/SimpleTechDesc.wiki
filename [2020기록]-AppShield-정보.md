@@ -69,6 +69,41 @@
 
 
 # 3. 문제
+## SO 파일 변조문제. (APK빌드마다, SO파일등록문제)
+> AppShield 사용시, <br>
+> APK를 생성할때마다, SO파일도 같이 등록해야하는 문제가 존재하면<br>
+> build.gradle 파일을 수정할 필요가 있다. <br>
+> <br>
+> APK 빌드시, SO 파일을 예외처리 하지 않으면, SO파일도 건드리는 모양. <br>
+> 이로인해, SO파일이 수정되어 난독화체크시 다른 파일로 인식해버린다. (Hash가 바뀌는 걸로 추측) <br>
+> <br>
+> 해결법은 SO파일을 빌드시 예외로 조치한다.<br>
+> <br>
+<p>
+```xml
+// build.gradle 정의
+
+android {
+
+...
+
+ packagingOption{
+  doNotStrip '*/armeabi/libXKCore_jni.so' // 예시, 대상 파일이 여러개라면 그 만큼 입력하면 됨.
+
+  doNotStrip '**' // `난 잘 모르겠고, 그냥 so는 하지마.`라면 이와같이 한 줄만 입력하면 된다.
+
+ }
+
+...
+
+}
+
+```
+위와같이 작성시, so파일은 빌드시 변경예외처리된다. 그에 따라 Hash도 바뀌지않고, <br>
+난독화 체크시 동일한 파일로 인지되어 따로 so를 올리지 않아도 변조로 걸리지 않는다.<br>
+
+<p>
+
 ## ALLATORIxDEMO 문제
 >보안키패드 등 JavascriptInterface 사용 Class의 메소드 접근이 불가능하고,<br>
 >ALLATORIxDEMO 이 함수만 존재하는 경우가 있다.<br>
