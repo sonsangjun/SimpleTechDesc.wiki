@@ -89,9 +89,13 @@ android {
 ...
 
  packagingOption{
-  doNotStrip '*/armeabi/libXKCore_jni.so' // 예시, 대상 파일이 여러개라면 그 만큼 입력하면 됨.
+  // 예시1, 대상 파일이 여러개라면 그 만큼 입력하면 됨.
+  // App가 지원범위가 32bit, 64bit등등이라면 armeabi, armeabi-v7a, arm640v8a...
+  // 정말 여러개가 될 수 있다.
+  doNotStrip '*/armeabi/libXAS_jni.so' 
 
-  doNotStrip '**' // `난 잘 모르겠고, 그냥 so는 하지마.`라면 이와같이 한 줄만 입력하면 된다.
+  // 예시2, 그래서, `난 잘 모르겠고, 그냥 so는 하지마.`라면 이와같이 한 줄만 입력하면 된다.
+  doNotStrip '**' 
 
  }
 
