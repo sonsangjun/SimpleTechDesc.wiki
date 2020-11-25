@@ -697,6 +697,9 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 > Uri Class에 File Path를 삽입/생성하고,<br>
 > Intent를 생성하여 startActivity시<br>
 > `파일을 열 수 없습니다.` 라는 에러가 발생할 때, 조치방법이다.<br>
+> <br>
+> 해당내용 적용시, `APK업데이트 적용시 문제.` 항목과 같이보면 좋다.<br>
+> (거기에, FileProvider 설정 방법이 기술되어 있다.)<br>
 
 ```java
 // 파일을 열 수 없습니다. 와 함께
@@ -715,7 +718,7 @@ private void excuteFile(String target_path)throws Exception {
     Uri uri = this.getUriFromPath(target_path);
     Intent intent = new Intent("android.intent.action.VIEW");
     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); //==> 다른거 다 필요없고, 이 점이 핵심이다. Intent를 통해 파일 실행시킬때 해당 옵션이 들어가야한다.
     String mime_type = getMimeType(target_path);
     Log.d("FilePlugin", "mime_type : " + mime_type);
     intent.setDataAndType(uri, mime_type);
