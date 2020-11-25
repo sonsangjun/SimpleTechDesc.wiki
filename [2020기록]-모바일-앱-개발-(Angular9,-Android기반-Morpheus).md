@@ -707,51 +707,45 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 //
 // 아래는 예시.
 
-    private Activity getCurrentActivity(){
-		return this; // 현재Activity라면 this고 다른 액티비티라면 그 액티비티의 주소를 넘기면 된다.
-	}
-	
-	private void excuteFile(String target_path) throws Exception {
-		Activity callerObject = getCurrentActivity(); 
-		
-        Uri uri = this.getUriFromPath(target_path);
-        Intent intent = new Intent("android.intent.action.VIEW");
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        String mime_type = getMimeType(target_path);
-        Log.d("FilePlugin", "mime_type : " + mime_type);
-        intent.setDataAndType(uri, mime_type);
-
-        try {
-            callerObject.startActivity(intent);
-
-        } catch (ActivityNotFoundException e) {
-            Log.e("EXCUTE_FILE_TAG","ERROR : ",e);
-        }
+private Activity getCurrentActivity() {
+    return this; // 현재Activity라면 this고 다른 액티비티라면 그 액티비티의 주소를 넘기면 된다.
+}
+private void excuteFile(String target_path)throws Exception {
+    Activity callerObject = getCurrentActivity();
+    Uri uri = this.getUriFromPath(target_path);
+    Intent intent = new Intent("android.intent.action.VIEW");
+    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    String mime_type = getMimeType(target_path);
+    Log.d("FilePlugin", "mime_type : " + mime_type);
+    intent.setDataAndType(uri, mime_type);
+    try {
+        callerObject.startActivity(intent);
+    } catch (ActivityNotFoundException e) {
+        Log.e("EXCUTE_FILE_TAG", "ERROR : ", e);
     }
-	
-	/**
+}
+/**
 	* Uri 생성 (안드로이드 버전마다 생성 방식이 다르다.)
 	* 24 이상부터는 FileProvider와 함께 Uri생성
 	*/
-    private Uri getUriFromPath(String path) {
-		Activity callerObject = getCurrentActivity(); 
-        File externalFile = new File(path);
-        Log.d("FilePlugin", "externalFile.getAbsolutePath() : " + externalFile.getAbsolutePath());
-        Uri external;
-
-        int targetSdkVersion = callerObject.getApplicationContext().getApplicationInfo().targetSdkVersion;
-        if (targetSdkVersion >= Build.VERSION_CODES.N && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            String authoritiesFileProvider = callerObject.getPackageName() + callerObject.getString(R.string.apkUpdateProvider);
-
-            external = FileProvider.getUriForFile(callerObject.getApplicationContext(), authoritiesFileProvider, externalFile);
-        } else {
-            external = Uri.fromFile(externalFile);
-        }
-
-
-        return external;
+private Uri getUriFromPath(String path) {
+    Activity callerObject = getCurrentActivity();
+    File externalFile = new File(path);
+    Log.d("FilePlugin", "externalFile.getAbsolutePath() : " + externalFile.getAbsolutePath());
+    Uri external;
+    int targetSdkVersion = callerObject
+        .getApplicationContext()
+        .getApplicationInfo()
+        .targetSdkVersion;
+    if (targetSdkVersion >= Build.VERSION_CODES.N && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        String authoritiesFileProvider = callerObject.getPackageName() + callerObject.getString(R.string.apkUpdateProvider);
+        external = FileProvider.getUriForFile(callerObject.getApplicationContext(), authoritiesFileProvider, externalFile);
+    } else {
+        external = Uri.fromFile(externalFile);
     }
+    return external;
+}
 ```
 
 <p>
