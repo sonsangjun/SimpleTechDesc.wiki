@@ -726,9 +726,9 @@ private void excuteFile(String target_path)throws Exception {
     }
 }
 /**
-	* Uri 생성 (안드로이드 버전마다 생성 방식이 다르다.)
-	* 24 이상부터는 FileProvider와 함께 Uri생성
-	*/
+* Uri 생성 (안드로이드 버전마다 생성 방식이 다르다.)
+* 24 이상부터는 FileProvider와 함께 Uri생성
+*/
 private Uri getUriFromPath(String path) {
     Activity callerObject = getCurrentActivity();
     File externalFile = new File(path);
