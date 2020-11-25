@@ -1,6 +1,6 @@
 # 0. 환경
 
->(Angular9, Morpheus(EclipseIDE기반)
+>(Angular9, Morpheus(EclipseIDE기반)(Android기반)
 
 # 1. 참고
 |명칭|설명|
@@ -688,6 +688,27 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 // 이 경우, 기존 앱을 정상종료하니 해결되는걸로 보아, 기존 앱의 비정상종료나 onDestroy시 프로세스가 완전 죽도록
 // 처리가 필요하다.
 //
+
+```
+
+## File Open시, 파일을 열 수 없습니다.
+> 참고 : https://stackoverrun.com/ko/q/11853397 <br>
+> <br>
+> Uri Class에 File Path를 삽입/생성하고,<br>
+> Intent를 생성하여 startActivity시<br>
+> `파일을 열 수 없습니다.` 라는 에러가 발생할 때, 조치방법이다.<br>
+
+```java
+// 파일을 열 수 없습니다. 와 함께
+// 파일을 외부 저장소에 저장 후, 열어보라는 세부메시지가 있다.
+// 그 의미는 현재APP가 URI를 통한 파일 접근 권한이 없음을 의미한다.
+//
+// Intent 생성부분에 FLAG_GRANT_READ_URI_PERMISSION 을 추가하면 된다.
+//
+// 아래는 예시.
+
+
+(작성예정)
 
 ```
 
