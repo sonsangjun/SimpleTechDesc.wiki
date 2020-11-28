@@ -11,6 +11,7 @@
 |Android BuildGradle시 유용한 정보 | https://simsi6.tistory.com/39 |
 |Android BuildGradle시 유용한 정보(Flavors) |https://zerobrain.tistory.com/43|
 |Android appName 바꾸기 | 참고 : https://ask.xiaolee.net/questions/1083092 <br> strings.xm을 buildType마다 나누어서 이름을 변경할 수 있다.|
+|Android 앱을 여러가지로 설치 | 참고 : https://gorakgarak.tistory.com/763 <br>AndroidManifest.xml에서 참고하는 android:authorities 가 buildType등으로 스위칭 될 수 있게 값을 주면 된다.|
 
 
 ## 내부망으로 안드로이드 스튜디오 환경을 그대로 옮기기.
