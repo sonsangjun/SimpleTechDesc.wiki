@@ -19,6 +19,7 @@
 # 3. 문제
 
 ## OneGuard 정책이 계속 '업무'정책으로 남아있음.
+### 해결책-1
 > 구체적인 증상 한가지를 예시로 들면, <br>
 > App가 종료되었음에도, Bluetooth, 화면Capture 등등이 불가능한 상황이다.<br>
 > 이에 일단, OneGuard에 대한 설명을 먼저 하고 해결책을 기술한다.<br>
@@ -34,3 +35,10 @@
 > <br>
 > release()함수 호출시에도 종료가 되지 않는경우는 아래 항목을 참고하면 된다.<br>
 > `[2020기록] 모바일 앱 개발 (Angular9, Morpheus)` <br>
+
+### 해결책-2
+> Android App가 종료됨에도 onDestroy가 호출되지 않는 경우가 있다.<br>
+> 이 경우, Morpheus기준.<br>
+> BaseActivity의 finish를 Override한다. <br>
+> 안에 안드로이드 마무리 작업 코드를 작성하면 된다.<br>
+> 여기서는 logoutOffice() 같은 OneGuard 종료조치 코드를 작성한다. <br>
