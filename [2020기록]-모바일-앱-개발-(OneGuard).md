@@ -42,3 +42,14 @@
 > BaseActivity의 finish를 Override한다. <br>
 > 안에 안드로이드 마무리 작업 코드를 작성하면 된다.<br>
 > 여기서는 logoutOffice() 같은 OneGuard 종료조치 코드를 작성한다. <br>
+
+### 기타
+> 가끔 Morpheus같은 하이브리드App에서 M.sys.exit()를 호출 시, <br>
+> 안드로이드 생명주기 onDestroy를 호출하지 않고, 곧바로 finish를 호출해버리는 경우가 있다.<br>
+> 만약, onDestroy에 OneGuard해제나, 백신 해제 코드를 작성했다면,<br>
+> 일반적인 생각으로는 'finish를 재정의' 해야겠다는 생각을 할지 모른다.<br>
+> <br>
+> 하지만, finish에 도달시, 이미 Activity의 Context가 없을 가능성이 높고<br>
+> 그에따라, 솔루션을 그 시점에 해제시 Exception이 발생한다.(거의 대부분...)<br>
+> <br>
+> 따라서, onDestroy를 보장할 수 없다면, 사용자가 Android Method를 정의하고 <br>@JavascriptInterface를 붙여 WebView상에서 종료시점에 호출하도록 조치해야한다. 이 부분에 대해서는 Android 항목 참고.
