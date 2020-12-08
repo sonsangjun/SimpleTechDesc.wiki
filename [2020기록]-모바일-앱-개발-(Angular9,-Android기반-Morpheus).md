@@ -759,6 +759,8 @@ private void addJsInf(){
 
 <p>
 
+> Javasciprt에서 호출하는 방법.
+
 ```javascript
 function exitAppForever() {
     callMethod.removeAppInTaskForever();
