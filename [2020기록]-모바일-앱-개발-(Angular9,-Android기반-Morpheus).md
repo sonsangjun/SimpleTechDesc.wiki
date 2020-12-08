@@ -755,6 +755,9 @@ private void addJsInf(){
     // 끝. 이제 WebView에서 종료함수를 적절하게 호출하면 된다.
 }
 
+```
+
+<p>
 
 ```javascript
 function exitAppForever() {
