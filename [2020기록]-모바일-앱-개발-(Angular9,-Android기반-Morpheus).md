@@ -607,6 +607,23 @@ URL : https://developer.android.com/training/secure-file-sharing/setup-sharing?h
 
 ```
 
+### APP다운로드까지는 성공했으나, 설치가 되지 않음-2
+> 확실한 건, ApplicationId이 확실히 분리되어 있는지 체크가 필요하다. <br>
+> AndroidManifest.xml에 `<provider>`태그 중, LocalFileContentProvider같이 파일을 핸들링하는 부분의<br>
+> android:authorities값을 확인한다.<br>
+> 일반적으로는 "@string/app_package" 같이 strings.xml에서 값을 가져오도록 작성되어있고,<br>
+> strings.xml은 product/stg으로 스위칭되면 값이 변경되도록 gradle설정이 되어 있다.<br>
+> product/stg의 app_package값이 동일한지 체크하고, 동일하면 구분되도록 변경한다.<br>
+> product/stg 성격이 다른데, 설치하려고 하면 그런 이유로<br>
+> '패키지 파싱 에러'가 발생하거나<br>
+> '앱이 설치되지 않았습니다.<br>
+> 란 에러가 발생할 수 있다. <br>
+> <br>
+> 꼭, build.gradle의 build환경에 따른 applicationId와 <br>
+> strings.xml의 app_package값을 맞추도록 하자.<br>
+
+<p>
+
 ## 라이센스가 원본과 다름니다.
 > 말 그대로 APP가 예측하는 라이센스 Byte 해시값이 lic파일의 해시값과 일치하지 않아 생기는 문제이다.<br>
 > 자세한 건, 아래 참고.<br>
