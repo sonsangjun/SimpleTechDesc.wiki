@@ -659,7 +659,8 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 
 <p>
 
-## 안드로이드 APP 비정상종료 캐치
+## 안드로이드 종료에 대한 처리
+### 안드로이드 APP 비정상종료 캐치
 > 참고 : https://m.blog.naver.com/yuyyulee/221771533695 <br>
 > 참고 : https://hooops.tistory.com/entry/%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-UncaughtExceptionHandler%EB%B9%84%EC%A0%95%EC%83%81-%EC%A2%85%EB%A3%8C-%EB%A1%9C%EA%B7%B8%EC%B2%98%EB%A6%AC%ED%95%98%EA%B8%B0 <br>
 > <br>
@@ -690,6 +691,17 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 //
 
 ```
+
+### 안드로이드 앱을 TaskList에서 없애버리기
+> 이 역시, MDM이나 앱백신과 관련된 사항이다.<br>
+> Morpheus의 M.sys.exit()나 모종의 이유로 안드로이드 생명주기를 무시하고, <br>
+> finish를 호출해서 App를 끝내버리는 경우가 있다. <br>
+> 이러면, 개발자 의도대로 솔루션이 종료되고 최종적으로 App가 종료되는 프로세스가 아닌. <br>
+> App만 종료되고 나머지는 좀비마냥 살아있는 문제가 있다.<br>
+> 특히, MDM는 로그아웃 처리를 하지 않으면, '업무정책'으로 남아있어 스마트폰 사용자가<br>
+> 다른 기능 사용에 있어 엄청난 클레임을 걸어온다!!<br>
+
+
 
 ## File Open시, 파일을 열 수 없습니다.
 > 참고 : https://stackoverrun.com/ko/q/11853397 <br>
