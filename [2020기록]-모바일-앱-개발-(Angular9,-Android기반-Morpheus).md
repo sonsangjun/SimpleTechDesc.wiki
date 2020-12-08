@@ -710,6 +710,7 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 ```
 
 ### 안드로이드 앱을 TaskList에서 없애버리기
+> 참고 : https://calvinjmkim.tistory.com/21 <br><br>
 > 이 역시, MDM이나 앱백신과 관련된 사항이다.<br>
 > Morpheus의 M.sys.exit()나 모종의 이유로 안드로이드 생명주기를 무시하고, <br>
 > finish를 호출해서 App를 끝내버리는 경우가 있다. <br>
@@ -717,6 +718,51 @@ private static final String[] LICENSE_FILE_NAME = new String[]{"MCore", "Morpheu
 > App만 종료되고 나머지는 좀비마냥 살아있는 문제가 있다.<br>
 > 특히, MDM는 로그아웃 처리를 하지 않으면, '업무정책'으로 남아있어 스마트폰 사용자가<br>
 > 다른 기능 사용에 있어 엄청난 클레임을 걸어온다!!<br>
+> <br>
+> 아래는 조치방법이다.<br>
+
+```java
+// 실제로 테스트 하니, taskList에서도 사라진다.
+// M.sys.exit(); 으로 호출시에도 taskList에 남아있으면,
+// 아래 함수를 @JavascriptInterface로 설정하여 WebView에서 호출하도록 한다.
+
+public class CallMethod {
+    ...
+
+    public void removeAppInTaskForever(){
+        Log.i(DEBUG_TAG,"removeAppInTaskForever call");
+
+        // 테스크로 이동시키고, 테스크 목록에서 지우며, 야애 process를 종료(system.exit(0))
+        // 시켜버린다.
+        moveTaskToBack(true);
+        finishAndRemoveTask();
+        System.exit(0);
+    }
+
+    ...
+}
+
+// JS등록
+private void addJsInf(){
+    // 모피어스 MainActivity에 정의된 함수이고
+    // 일반적인 Android에서는 WebView를 띄우기 위해 xml부터 따로 정의가 필요하다.
+    // 참고 : https://jerryjerryjerry.tistory.com/72
+    WebView view = super.getCurrentMPWebView();
+
+    // sington으로 설계했으면, 해당 Activity의 context를 getInstance에 넘겨준다.
+    view.addJavascriptInterface(CallMethod.getInstance(this),"callMethod");
+    
+    // 끝. 이제 WebView에서 종료함수를 적절하게 호출하면 된다.
+}
+
+
+```javascript
+function exitAppForever() {
+    callMethod.removeAppInTaskForever();
+}
+
+
+```
 
 
 
