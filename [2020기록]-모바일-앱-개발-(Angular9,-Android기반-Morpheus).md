@@ -756,6 +756,15 @@ private void addJsInf(){
 }
 
 ```
+> Javasciprt에서 호출하는 방법.
+
+```javascript
+function exitAppForever() {
+    callMethod.removeAppInTaskForever();
+}
+
+
+```
 
 > 추가로, System.exit()의 기능<br><br>
 
@@ -772,17 +781,6 @@ private void addJsInf(){
 > 라고 기술하고 있다. 더 있는데, 나중에 읽어봐라.<br>
 
 <p>
-
-> Javasciprt에서 호출하는 방법.
-
-```javascript
-function exitAppForever() {
-    callMethod.removeAppInTaskForever();
-}
-
-
-```
-
 
 
 ## File Open시, 파일을 열 수 없습니다.
