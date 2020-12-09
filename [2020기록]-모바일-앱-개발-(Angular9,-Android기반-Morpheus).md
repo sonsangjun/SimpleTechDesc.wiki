@@ -757,6 +757,20 @@ private void addJsInf(){
 
 ```
 
+> 추가로, System.exit()의 기능<br><br>
+
+> 참고 : https://coding-factory.tistory.com/526 (System.exit의미)<br>
+> 참고 : https://stackoverrun.com/ko/q/4986889 <br><br>
+
+> 현재 프로세스의 JVM을 종료하는 것이다.<br>
+> 안드로이드 역시, JVM위에서 동작하는 녀석이므로<br>
+> System.exit(0) 호출 시, 프로세스가 죽는다. (taskList에서도 사라진다.)<br>
+> 다만, 더 정확한 내용을 알기위해 `참고`를 기술해둔다.<br><br>
+
+> stackoverrun에는 각 답변에서 finish와 System.exit에 대한 차이를 기술하고 있다.<br>
+> finish는 해당 액티비티를 날려버리고, System.exit(0)은 프로그램의 VM을 날려버린다.<br>
+> 라고 기술하고 있다. 더 있는데, 나중에 읽어봐라.<br>
+
 <p>
 
 > Javasciprt에서 호출하는 방법.
