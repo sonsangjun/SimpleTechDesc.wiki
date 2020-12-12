@@ -138,7 +138,8 @@
 > <br>
 > 참고 : https://developers.naver.com/docs/utils/mobileapp/ <br> 
 >        └참고내용을 적용했지만, 동일한 문제가 발생한다.
-
-
+> <br>
+> 사파리는 Android처럼 Url을 입력해도 App설치여부에 따라 Link로 안내할지 App을 실행할지 결정하지 않는다.<br>
+> 그래서, interval이나 settimeout등을 줘서 eventqueue->stack으로 유도되게끔 하려는 듯.<br>
 
 ## 추가중... 
