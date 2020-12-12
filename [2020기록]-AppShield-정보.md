@@ -166,6 +166,21 @@ android.applicationVariants.all{ variant ->
 
 ```
 
+> 라이센스 관련
+
+```xml
+
+라이센스는 1년마다 갱신하는게 원칙이며,
+allatori.jar를 1년마다 교체하면 된다.
+
+해당 jar는 AndroidProject의 lib하위에 넣거나,
+내부적으로 관리하는 원격저장소(NexusRepo 같은)에 보관하고,
+
+build.gradle에서 끌어오도록 스크립트를 수정한다.
+(implementation)
+
+```
+
 <p>
 
 ## 50008 에러 (우회Session)
