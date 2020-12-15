@@ -844,3 +844,91 @@ private Uri getUriFromPath(String path) {
 ```
 
 <p>
+
+## Activity에서 AsyncTask구현
+
+> 참고 : http://webs.co.kr/index.php?document_srl=3314894&mid=http <br>
+> 참고 : https://lovemewithoutall.github.io/it/networkOnMainThreadException/ <br>
+> <br>
+
+Native에서 API호출을 통해 서버와 통신하려는데,   
+Exception이 발생했다.   
+<br>
+**NetworkOnMainThreadException**   
+<br>
+
+Network통신은 JavascriptInterface으로 설정해 webview에서도 호출하곤 했었는데,   
+Activity내에서 호출하려니, Exception이 발생한 것이었다.   
+찾아보니, Activity에서 호출 시, MainThread에 실린다.   
+그런데, API호출로 인해 block이 되면, MainThread를 멈추는 대신에 그놈을 죽여버리는 듯 하다.   
+여튼, 자세한 해결법은 위의 참고를 보면 되고,   
+내가 작성한 코드는 아래 적어놓는다.   
+
+```java
+
+/**
+ * BaseActivity (예시)
+ */
+public class BaseActivity extends MainActivity{
+    
+    private boolean passXAS;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState){
+        ...
+
+        BaseActivityAsyncTask baseActivityAsyncTask = new BaseActivityAsyncTask();
+        baseActivityAsyncTask.execute();
+
+        ...        
+    }
+
+    private void checkMDM(){
+        // XAS를 검사하지 않음.
+        if(passXAS){
+            getCurrentWebview().loadUrl("javascript:appshieldVerifySuccess('PASS_XAS')");
+            return;
+        }
+
+        // process진행후, XAS검사 성공시 호출.
+        ...
+        getCurrentWebview().loadUrl("javascript:appshieldVerifySuccess('RELEASE')");
+        ...
+    }
+
+
+
+    public class BaseActivityAsyncTask extends AsyncTask<Void, Void, Object> {
+        private final AbstractActivity activity;
+
+        public BaseActivityAsyncTask(AbstractActivity activity){
+            this.activity = activity;
+        }
+
+        // background에서 작업진행함.
+        @Override
+        protected Object doInBackground(Void... voids){
+            PropertyService propertyService = PropertyService.getInstance(activity);
+
+            // passXas값 가져오기
+            // propertyService는 API를 통해 서버와 Http.post통신을 진행한다.
+            // 진행후, 값은 getPropertyValue를 통해 반환한다.
+            String passXASStr = propertyService.getPropertyValue(KEY_PASS_XAS);
+            passXAS = ("true".equalsIgnoreCase(passXASStr) ? true : false); // boolean parser를 써도 된다.
+
+            return null;
+        }
+
+        // background에서 작업 끝나고 후처리
+        @Override
+        protected void onPostExecute(Object s){
+            super.onPostExecute(s);
+            Log.d(DEBUG_TAG, "onPostExecute call");
+
+            if(isMdmEnable){
+                checkMDM();
+            }
+        }
+    }
+}
+```
