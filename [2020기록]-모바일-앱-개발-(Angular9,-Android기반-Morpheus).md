@@ -914,7 +914,7 @@ public class BaseActivity extends MainActivity{
             // propertyService는 API를 통해 서버와 Http.post통신을 진행한다.
             // 진행후, 값은 getPropertyValue를 통해 반환한다.
             String passXASStr = propertyService.getPropertyValue(KEY_PASS_XAS);
-            passXAS = ("true".equalsIgnoreCase(passXASStr) ? true : false); // boolean parser를 써도 된다.
+            passXAS = ("true".equalsIgnoreCase(passXASStr)); // boolean parser를 써도 된다.
 
             return null;
         }
